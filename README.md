@@ -74,12 +74,12 @@ Make the fork first so you can save your work to your own account.
 <details>
 <summary>Prefer the command line? Use this instead of step 4.</summary>
 
-In the folder where you keep projects, replace `YOUR-USERNAME` with the owner
-of your fork. Never put a password or token in the address.
+In the folder where you keep projects, replace `YOUR-FORK-URL` with the HTTPS
+address you copied in step 3. Never put a password or token in the address.
 
 ```text
-git clone https://github.com/YOUR-USERNAME/CMS-Copilot-Advanced-lab.git
-cd CMS-Copilot-Advanced-lab
+git clone YOUR-FORK-URL cms-copilot-advanced-lab
+cd cms-copilot-advanced-lab
 code .
 ```
 
