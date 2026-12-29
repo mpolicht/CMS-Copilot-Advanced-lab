@@ -29,7 +29,8 @@ or [download a ZIP](../README.md#download-a-zip). You only need one copy.
 **Done when:** Home names the right track, the board has 30 cases, Feed inspector
 says PASS and Kit tracker says 0 of 7. Try Withdraw once to see the starting state.
 
-**Stuck?** Open the root, not a subfolder. Use the [manual steps](../README.md#manual-setup).
+**Stuck?** Already at 4 of 7 before doing any work? [Check your Day 1 copy](../README.md#check-an-existing-day-1-copy).
+Open the root, not a subfolder. Use the [manual steps](../README.md#manual-setup).
 If the servers stopped, send `Restart my app` to Lab Setup. Switch to the normal
 coding agent for the rest of the day.
 

@@ -38,6 +38,12 @@ Never commit, push, reset, stash, overwrite work or change global settings for t
    Check the proxied `/api/lab/info` on 5173 and give http://127.0.0.1:5173/ only
    when the track matches. If a port is busy, identify the conflict with the user;
    do not terminate an unknown process.
+5. Read the proxied `/api/lab/kit` and report how many of the seven items have
+   `valid: true`. A fresh Day 1 `main` should have **0 of 7**. If items are
+   already done before the attendee has started, point them to
+   [Check an existing Day 1 copy](../../README.md#check-an-existing-day-1-copy).
+   Keep earned progress on a returning attendee's branch. Never clear files to
+   change the count.
 
 ## Set me up for Level 3.
 

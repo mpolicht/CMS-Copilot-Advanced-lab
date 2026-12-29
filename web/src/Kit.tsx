@@ -73,8 +73,8 @@ export function Kit({ section }: { section: string | undefined }) {
     <>
       <PageTitle title="Kit tracker" action="Check files" refresh={result.refresh}>
         <GuideItem icon="kit" title="Seven files in your project">
-          Day 1: rules and a skill (<strong>4 of 7</strong>). Day 2: add two agents and pipeline checks (
-          <strong>7 of 7</strong>).
+          A fresh <code>main</code> starts at <strong>0 of 7</strong>. Add rules and a skill on Day 1 (
+          <strong>4 of 7</strong>), then two agents and pipeline checks on Day 2 (<strong>7 of 7</strong>).
         </GuideItem>
         <GuideItem icon="file" title="Read the labels">
           <strong>Missing:</strong> no file at that path. <strong>Incomplete:</strong> the file needs changes.{" "}

@@ -312,7 +312,12 @@ export function Home() {
           </summary>
           <div>
             <p>
-              If this app is running from your own fork, you’re already set. You don’t need to clone it twice.
+              Already have a fork? A fresh Day 1 copy starts at <strong>0 of 7</strong> in{" "}
+              <a href="#kit">Kit tracker</a>. If you see completed items before you start,{" "}
+              <a href={`${course}/tree/main#check-an-existing-day-1-copy`} target="_blank" rel="noreferrer">
+                check your existing copy
+              </a>
+              . Keep any work you’ve already done.
             </p>
             <ol>
               <li>

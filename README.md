@@ -22,9 +22,10 @@ The app runs on your computer. You don't need a previous lab, a cloud deployment
 
 ## Before the call
 
-Start on **`main`**. **Level 2 is Day 1. Level 3 is Day 2.** You don't need
-to complete another course first. Save `level2-complete` for Day 2 if you need
-to catch up. Allow time for the first dependency downloads.
+Start on **`main`**. Before the first exercise, **Kit tracker should show 0 of 7 done**.
+**Level 2 is Day 1. Level 3 is Day 2.** You don't need to complete another course
+first. Save `level2-complete` for Day 2 if you need to catch up. Allow time for
+the first dependency downloads.
 [Test your fork before Day 2](#test-your-fork-before-day-2).
 
 ### Everyone needs
@@ -69,7 +70,8 @@ language you want to practice. Everyone uses the same web app and handouts.
 ## Fork and open the lab
 
 A **fork** is your copy on GitHub. A **clone** is the copy you open on your computer.
-For the full lab, do both. Already cloned your fork? Start at **step 4**.
+For the full lab, do both. Already have a fork or clone?
+[Check your existing copy](#check-an-existing-day-1-copy) before starting.
 
 1. **Open the original course repository.** Sign in to GitHub and go to
    [https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main).
@@ -208,6 +210,28 @@ the wrapper or formatter, run `chmod +x api/mvnw scripts/format.sh` from that fo
 Use **step 5** or [manual setup](#manual-setup). A ZIP has no Git history. Skip Git
 commands and GitHub-only steps. Keep your work when you download the [Day 2 ZIP](#fell-behind)
 by extracting it to a **different folder**.
+
+### Check an existing Day 1 copy
+
+Kit tracker reads the files in your project, not your GitHub account. A fresh
+`main` starts at **0 of 7**. The `level2-complete` checkpoint starts at **4 of 7**
+with Withdraw already built. **If you've started the exercises, keep your work.**
+Don't delete files to get back to zero.
+
+If you got the lab early and haven't started yet, stop the lab servers and
+update your copy:
+
+- **Fork:** Open your fork on GitHub, select `main`, then **Sync fork → Update
+  branch** if it's behind. If you haven't cloned yet, continue at **step 3** above.
+- **Existing clone:** Run `git status --short --branch` in the lab root. Only
+  on a clean `main`, run `git pull --ff-only origin main` after syncing your fork.
+  For a [direct clone](#clone-without-a-fork), use `git pull --ff-only upstream main`.
+- **ZIP:** [Download the current Day 1 ZIP](#download-a-zip) and extract it into
+  a **new folder**. Extracting over an older copy can leave completed files behind.
+
+If you see local changes, a conflict or a request to discard commits, stop and
+ask the instructor. After updating, repeat **step 5** and select **Kit tracker →
+Check files**. Expect **0 of 7 done** and **Next: Repo-wide rules**.
 
 ## Check your screen
 
@@ -575,7 +599,7 @@ Extract it to a **different folder**, open that root in VS Code and repeat setup
 
 | What you see | What to try first |
 | --- | --- |
-| **I already have a fork** | Open your fork and use its **Code → HTTPS** address. If you already cloned it, reopen the existing folder instead of cloning again. |
+| **I already have a fork, or I see 4 of 7 before starting** | [Check your existing Day 1 copy](#check-an-existing-day-1-copy). Make sure you opened `main`, not the Day 2 checkpoint. |
 | **Repository not found** | Check that you replaced `YOUR-FORK-URL`, not the folder name. Copy the address from **Code**, not the browser address ending in `/tree/main`. |
 | **Destination path already exists** | Don't delete that folder. Open it if it contains this lab, or choose a different parent folder before cloning again. |
 | **`code` isn't recognized** | In VS Code select **File → Open Folder** and choose the folder containing both API folders, `labs` and `web`. The clone may already have succeeded. |

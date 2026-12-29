@@ -29,7 +29,6 @@ public record PriorAuthRequest(
         PENDED,
         APPROVED,
         DENIED,
-        WITHDRAWN,
     }
 
     public record StatusEvent(Status status, Instant occurredAt) {}
