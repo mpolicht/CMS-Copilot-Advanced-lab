@@ -230,7 +230,8 @@ rule that helped and one that needs tightening. Do not edit.`
 result. A green file check alone is not enough.
 
 **Before leaving:** [Save and commit your work locally](../README.md#save-your-work).
-Write down the branch name. Tomorrow, open that same folder and use
+Write down the branch name. [Test your fork before Day 2](../README.md#test-your-fork-before-day-2).
+Tomorrow, open that same folder and use
 **Level 3 (Day 2)**. Don't start over if your kit and Withdraw already work.
 
 **Stuck?** Use this shared prompt: `I'm on Level 2, step ___. I expected Copilot

@@ -1,7 +1,7 @@
 import { useRead } from "./api";
 import { GuideImage, Handout } from "./lab/Handout";
 import type { Level } from "./lab/hints";
-import { Icon, LoadStatus, PageTitle } from "./ui";
+import { GuideItem, Icon, LoadStatus, PageTitle } from "./ui";
 
 type Item = { path: string; present: boolean; valid: boolean };
 type Step = { path: string; title: string; done: string; level: Level; time: string };
@@ -71,7 +71,24 @@ export function Kit({ section }: { section: string | undefined }) {
   const next = steps.find((step) => !items?.some((item) => item.path === step.path && item.valid));
   return (
     <>
-      <PageTitle title="Kit tracker" action="Check files" refresh={result.refresh} />
+      <PageTitle title="Kit tracker" action="Check files" refresh={result.refresh}>
+        <GuideItem icon="kit" title="Seven files in your project">
+          Day 1: rules and a skill (<strong>4 of 7</strong>). Day 2: add two agents and pipeline checks (
+          <strong>7 of 7</strong>).
+        </GuideItem>
+        <GuideItem icon="file" title="Read the labels">
+          <strong>Missing:</strong> no file at that path. <strong>Incomplete:</strong> the file needs changes.{" "}
+          <strong>Done:</strong> the file passed a basic check.
+        </GuideItem>
+        <GuideItem icon="book" title="Find the exercise">
+          <strong>Next</strong> opens the first unfinished step. <strong>Handout</strong> opens the
+          instructions for any row.
+        </GuideItem>
+        <p>
+          <strong>After each edit:</strong> Save in VS Code, then select <strong>Check files</strong>. Run
+          your tests separately.
+        </p>
+      </PageTitle>
       {!items ? (
         <LoadStatus {...result} />
       ) : (

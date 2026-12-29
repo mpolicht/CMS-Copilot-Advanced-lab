@@ -343,6 +343,10 @@ dd {
   font-weight: 550;
 }
 
+.feed-intro {
+  margin: -8px 0 20px;
+  color: var(--muted);
+}
 .verdict {
   display: flex;
   align-items: center;
@@ -352,6 +356,7 @@ dd {
 }
 .verdict strong {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 9px;
   padding: 12px 19px;
@@ -388,11 +393,76 @@ dd {
   background: var(--inset);
   min-width: 0;
 }
-.source h2 {
-  padding: 18px 22px;
-  margin: 0;
-  font-size: 1rem;
+.feed-section {
+  padding-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+.source .feed-section {
+  padding: 16px 22px 8px;
   border-bottom: 1px solid var(--line);
+}
+.feed-section h2 {
+  min-height: 30px;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+.source h2 {
+  font-size: 1rem;
+}
+.feed-help summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-height: 40px;
+  color: var(--accent);
+  font-weight: 600;
+  list-style: none;
+}
+.feed-help summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.feed-help > div {
+  margin-bottom: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.feed-help p:first-child {
+  margin-top: 0;
+}
+.feed-help p + p,
+.feed-help dl + p {
+  margin-top: 10px;
+}
+.tag-example {
+  display: block;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--inset);
+}
+.feed-help dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 9px 14px;
+}
+.feed-help dt {
+  font: 600 0.9rem/1.55 var(--mono);
+  color: var(--ink);
+}
+.feed-help dd {
+  font: inherit;
+  text-align: left;
+}
+.feed-help b {
+  color: var(--ink);
 }
 .source svg,
 .parsed h3 {
@@ -432,9 +502,6 @@ dd {
 }
 .parsed {
   min-width: 0;
-}
-.parsed h2 {
-  min-height: 40px;
 }
 .parsed h3 {
   margin: 0 0 7px;
@@ -707,5 +774,18 @@ progress::-moz-progress-bar {
   }
   .timeline li {
     justify-content: space-between;
+  }
+}
+@media (max-width: 390px) {
+  .tag-example b {
+    display: block;
+    padding-left: 1rem;
+  }
+  .feed-help dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .feed-help dt:not(:first-child) {
+    margin-top: 8px;
   }
 }

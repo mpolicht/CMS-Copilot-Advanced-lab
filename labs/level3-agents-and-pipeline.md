@@ -23,6 +23,8 @@ On Home choose **Today’s lab → Level 3 (Day 2)**. Open **Kit tracker**.
 The first four rows should be done. **Next: CMS Reviewer** opens the first
 exercise. The tabs change the handout, not your Git branch or API.
 
+[Test your fork](../README.md#test-your-fork-before-day-2) if you haven't already.
+
 **Done when:** Kit tracker shows four Level 2 items done. Withdraw works on
 an open case. Stay on your own branch if you are ready.
 
