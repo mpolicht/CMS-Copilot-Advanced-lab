@@ -12,7 +12,13 @@ export default defineConfig({
   server: {
     host: "127.0.0.1",
     strictPort: true,
-    fs: { allow: [import.meta.dirname, resolve(import.meta.dirname, "../labs")] },
+    fs: {
+      allow: [
+        import.meta.dirname,
+        resolve(import.meta.dirname, "../labs"),
+        resolve(import.meta.dirname, "../docs/images"),
+      ],
+    },
     proxy: { "/api": `http://127.0.0.1:${port}` },
   },
 });

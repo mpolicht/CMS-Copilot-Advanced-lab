@@ -7,7 +7,11 @@ On Day 1, teach Copilot how your team writes code. On Day 2, give a reviewer and
 a test writer separate jobs, then see how a failing check can block a merge.
 The app runs on your computer. You don't need a previous lab, a cloud deployment or a database server.
 
-**First time here?** [Check your tools](#before-the-call) → [Fork and open the lab](#fork-and-open-the-lab) → [Start with Lab Setup](#start-with-lab-setup) → [Check your screen](#check-your-screen).
+**Original course repository:** [pradofernando/CMS-Copilot-Advanced-lab · main](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main)
+
+**First time here?** [Check your tools](#before-the-call) → [Follow the five steps](#fork-and-open-the-lab) → [Check your screen](#check-your-screen).
+
+**Need a different route?** [Clone with VS Code](#clone-with-vs-code) · [Clone without a fork](#clone-without-a-fork) · [Download a ZIP](#download-a-zip)
 
 **Already in class?** [Day 1 handout](labs/level2-starter-kit.md) · [Day 2 handout](labs/level3-agents-and-pipeline.md) · [Course map](COURSE-MAP.md) · [Manual setup](#manual-setup) · [Fell behind](#fell-behind) · [Troubleshooting](#troubleshooting)
 
@@ -18,8 +22,9 @@ The app runs on your computer. You don't need a previous lab, a cloud deployment
 
 ## Before the call
 
-Start on **`main`**. The `level2-complete` branch contains Day 1 answers. Leave
-it for Day 2 if you need to catch up. Allow time for downloads before the session.
+Start on **`main`**. **Level 2 is Day 1. Level 3 is Day 2.** You don't need
+to complete another course first. Save `level2-complete` for Day 2 if you need
+to catch up. Allow time for the first dependency downloads.
 
 ### Everyone needs
 
@@ -32,6 +37,9 @@ it for Day 2 if you need to catch up. Allow time for downloads before the sessio
 - Permission to install dependencies from approved sources. If your organization
   manages software, use its approved installation process.
 
+<details>
+<summary>Check Git, Node.js and npm before class</summary>
+
 Open PowerShell on Windows or Terminal on macOS/Linux. Run each command separately.
 If a command isn't found, install the tool and reopen the terminal before continuing.
 
@@ -42,6 +50,10 @@ npm --version
 ```
 
 On Windows, use `npm.cmd` instead of `npm` if PowerShell blocks `npm.ps1`.
+Each command should print a version. If you see an error, fix it before starting
+the app. See [Troubleshooting](#troubleshooting) for common problems.
+
+</details>
 
 ### Choose one track
 
@@ -55,42 +67,136 @@ language you want to practice. Everyone uses the same web app and handouts.
 
 ## Fork and open the lab
 
-A **fork** is your copy on GitHub. A **clone** is the copy on your computer.
-Make the fork first so you can save your work to your own account.
+A **fork** is your copy on GitHub. A **clone** is the copy you open on your computer.
+For the full lab, do both. Already cloned your fork? Start at **step 4**.
 
-[![Fork the course repository on GitHub, clone your fork, then open the entire project in VS Code. Send work to your fork, called origin.](docs/images/fork-and-clone.png)](docs/images/fork-and-clone.png)
+1. **Open the original course repository.** Sign in to GitHub and go to
+   [https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main).
+   Start on **main**. Bookmark this page.
 
-1. Sign in and **[fork the course repository](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/fork)**.
-   Alternatively, select **Fork** near the top right of the [course page](https://github.com/pradofernando/CMS-Copilot-Advanced-lab).
-2. Choose your account as **Owner**. Keep the repository name and leave **Copy the
-   main branch only** selected. Choose **Create fork**. If you already have a fork,
-   open it rather than creating another.
-3. Check the owner above the file list. It should be **your username**, not
-   `pradofernando`. Choose **Code → Local → HTTPS** and copy the address.
-4. In VS Code, open the Command Palette with **Ctrl+Shift+P** (Windows/Linux)
-   or **Cmd+Shift+P** (Mac). Choose **Git: Clone**, paste the address, choose a
-   parent folder and select **Open** when the clone finishes.
+2. **Create your fork.** Select **Fork** in the upper-right corner or
+   [open the fork form](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/fork).
+   Choose your GitHub account as **Owner**. Keep the repository name, leave
+   **Copy the main branch only** checked and select **Create fork**. If you
+   already have a fork, open it instead. If you cannot fork, use the
+   [local-only instructions](#clone-without-a-fork).
+
+3. **Clone your fork to your computer.** On **your fork**, select the green
+   **Code** button, choose **Local → HTTPS** and select the copy icon. The address
+   should contain **your username** instead of `pradofernando`. For example:
+   `https://github.com/YOUR-USERNAME/CMS-Copilot-Advanced-lab.git`.
+
+   In PowerShell (Windows) or Terminal (macOS/Linux), go to the folder where
+   you keep projects. **Before running the commands**, replace `YOUR-FORK-URL`
+   with the full address you copied. Keep the folder name at the end. Run one
+   line at a time:
+
+   ```text
+   git clone YOUR-FORK-URL cms-copilot-advanced-lab
+   cd cms-copilot-advanced-lab
+   code .
+   ```
+
+   Prefer menus? [Use Git: Clone in VS Code](#clone-with-vs-code) instead.
+
+   Your fork is called **`origin`**. Send your work there. Use the original
+   repository, **`upstream`**, only to [get the Day 2 checkpoint](#fell-behind).
+
+4. **Check the folder in VS Code.** In Explorer you should see `api`, `api-python`,
+   `db`, `feeds`, `labs`, `web` and `README.md` **together**. This is the project
+   root. If `code .` didn't work, choose **File → Open Folder** and open
+   **`cms-copilot-advanced-lab`**, not just one language folder. Review the
+   project before trusting the workspace.
+
+5. **Start one track.** Open a new **Chat** in VS Code. Choose **Lab Setup**
+   from the agent picker and send this message **in Chat, not in the terminal**:
+
+   ```text
+   Set me up for Level 2.
+   ```
+
+   Choose **Java** or **Python** when prompted. Read each command before
+   approving it. Leave both terminals running and open the local link it gives you.
+
+[![VS Code Explorer should show the whole cms-copilot-advanced-lab folder. Choose Lab Setup in Chat, send Set me up for Level 2, and choose Java or Python. Both use the same web app.](docs/images/guide-setup.png)](docs/images/guide-setup.png)
+
+## Start with Lab Setup
+
+After step 5, Lab Setup checks your tools, installs the lab dependencies, runs
+tests and starts two local servers. It does not commit or publish your work.
+
+| Where to look | What success looks like |
+| --- | --- |
+| Terminal 1 | One API is running: Java on `8080` **or** Python on `8000`. The terminal stays busy. |
+| Terminal 2 | The web server shows a local address, normally `http://127.0.0.1:5173/`. |
+| Browser | [Case desk](http://127.0.0.1:5173/) shows your track. **[Check your screen](#check-your-screen)** before class. |
+
+The browser link works only **after** you start the servers. If Lab Setup isn't
+listed, use [manual setup](#manual-setup). Don't start another copy if the app
+is already running. For Day 2, [check your saved work first](#fell-behind).
 
 <details>
-<summary>Prefer the command line? Use this instead of step 4.</summary>
+<summary>Check that you cloned the right repository</summary>
 
-In the folder where you keep projects, replace `YOUR-FORK-URL` with the HTTPS
-address you copied in step 3. Never put a password or token in the address.
+The three commands in step 3 do different jobs. `git clone` downloads your fork,
+`cd` moves into that folder and `code .` opens it in VS Code. The dot means
+“the folder I'm in.” Even if you renamed your fork, the last part of the clone
+command gives your local folder the name used in the instructions.
+
+From the root, open **Terminal → New Terminal** in VS Code and run:
 
 ```text
-git clone YOUR-FORK-URL cms-copilot-advanced-lab
+git status --short --branch
+git remote
+```
+
+A new clone of your fork normally shows `## main...origin/main` and a remote
+named `origin`. The **name alone** doesn't tell you the owner. Check the address
+you copied in step 3. If in doubt, run `git remote get-url origin` privately
+and check the username. Never put a token into a clone address or paste the
+output into chat. If you cloned the instructor's copy by mistake, stop before
+publishing. Keep any existing work and clone your fork into a separate folder.
+
+[![The original belongs to pradofernando. After forking, copy the HTTPS address that starts with your own username. The fork is origin; the instructor repository is upstream.](docs/images/fork-and-clone.png)](docs/images/fork-and-clone.png)
+
+</details>
+
+## Other ways to open the lab
+
+**Already running?** Skip to [Check your screen](#check-your-screen). Otherwise
+choose **one** option below. Don't clone the same folder twice.
+
+### Clone with VS Code
+
+Use this alternative to the **terminal commands in step 3**. You still need
+your fork for the GitHub exercises.
+
+1. On **your fork**, select **Code → Local → HTTPS** and copy the full address.
+2. In VS Code, open the Command Palette: **Ctrl+Shift+P** on Windows/Linux or
+   **Cmd+Shift+P** on macOS. Type `Git: Clone` and select it.
+3. Paste the address and press **Enter**. Sign in through the browser if prompted.
+4. Choose a **parent** folder, for example Documents. VS Code creates the project
+   folder inside it. Its name may keep the uppercase letters from GitHub.
+5. Choose **Open**, check the root folders in **step 4** above and select
+   **Lab Setup** in **step 5**. Don't run `git clone` again.
+
+### Clone without a fork
+
+If you can download the public code but cannot create a fork, you can still
+edit, test and run the lab locally. This command deliberately names the
+instructor's remote `upstream` and **does not create an `origin`**.
+
+```text
+git clone --origin upstream https://github.com/pradofernando/CMS-Copilot-Advanced-lab.git cms-copilot-advanced-lab
 cd cms-copilot-advanced-lab
 code .
 ```
 
-If `code` isn't available, use **File → Open Folder** in VS Code and select the
-cloned folder. If you renamed your fork, use the address from **Code** and the
-folder that Git created.
+Return to **steps 4 and 5**. You'll have Git history and can make local commits.
+**Do not push to `upstream`**. Skip publishing, pull requests and ruleset changes.
+Run the checks locally and follow the instructor's GitHub demo instead.
 
-</details>
-
-<details>
-<summary>Can't fork? Download a ZIP and follow along locally.</summary>
+### Download a ZIP
 
 Choose **Code → Download ZIP** on the instructor's `main` branch or
 [download the Day 1 ZIP](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/archive/refs/heads/main.zip).
@@ -98,59 +204,43 @@ Extract it first. In VS Code, open the folder **inside** the extracted archive
 that contains this README. On macOS/Linux, if you see “Permission denied” for
 the wrapper or formatter, run `chmod +x api/mvnw scripts/format.sh` from that folder.
 
-Use the setup steps below. A ZIP has no Git history or fork. Skip branch,
-push and pull request steps; run the checks locally and watch the instructor's
-GitHub demo. Don't extract a second download over your work.
-
-</details>
-
-**Check your folder.** In VS Code Explorer you should see `api`, `api-python`,
-`db`, `feeds`, `labs`, `web` and this README side by side. This is the **root**.
-If you see only one language's files, open the folder one level up. Review the
-project before trusting the workspace.
-
-## Start with Lab Setup
-
-1. In VS Code, open **Chat** and start a new chat. In the agent picker, select
-   **Lab Setup**. It's part of this repository; you don't need to create it.
-2. For Day 1, send the following message. When asked, answer **Java** or **Python**.
-
-   ```text
-   Set me up for Level 2.
-   ```
-
-3. Read each command before approving it. Lab Setup checks your tools, installs
-   the lab dependencies, runs the tests and starts the API and web app in separate
-   terminals. Leave both running. It won't commit or push for you.
-4. Open [Case desk at http://127.0.0.1:5173/](http://127.0.0.1:5173/) in your
-   browser. This address works **only after the servers start on your computer**.
-
-If Lab Setup isn't listed or you prefer to run your own commands, use
-[manual setup](#manual-setup) instead. **Don't start a second copy** if the app is
-already running. For Day 2, see [Fell behind](#fell-behind) before switching branches.
+Use **step 5** or [manual setup](#manual-setup). A ZIP has no Git history. Skip Git
+commands and GitHub-only steps. Keep your work when you download the [Day 2 ZIP](#fell-behind)
+by extracting it to a **different folder**.
 
 ## Check your screen
 
 ### 1. Confirm your track
 
 Home briefly says **Checking your setup**, then **You're set up · Java track** or
-**You're set up · Python track**. Choose **Level 2 (Day 1)**. Open the handout
-shown under **Open in VS Code**. Expand **Lab hints** only when you need a nudge.
+**You're set up · Python track**.
+
+- **New to the lab?** Select **Start walkthrough**. Follow one fictional request
+  through five topics: the case, rules, skills, agents and checks. Compare **Starter**
+  with **Your goal**, or try the **Checks** example to see why a typo matters.
+  These previews don't change your cases, source files or Kit tracker. **Resume
+  walkthrough** returns to your last topic when browser storage is enabled.
+- **Following the call?** Select **Today’s lab**, then **Level 2 (Day 1)** or
+  **Level 3 (Day 2)**. Open the file listed under **Open in VS Code** or use
+  **Open lab step 1** to read the first exercise here. Expand **Lab hints** for
+  a nudge or **Setup & restart** for the commands to send to Lab Setup.
 
 Choose **Light**, **Dark** or **System** at the top right of any page.
 **System** follows your device's color setting by default. Case desk remembers
 your choice in this browser if site storage is enabled. To change it with the
 keyboard, press **Tab** to reach the theme picker, then use the arrow keys.
 
-[![Case desk Home in dark mode on the Python track. The theme picker is at the top right. The Day 1 tab shows the handout path, hands-on time, restart message and Lab hints.](docs/images/case-desk-home.png)](docs/images/case-desk-home.png)
+[![Case desk Home on the Python track. Start walkthrough opens the five-topic guide. Today’s lab takes you to the day tabs, handout, times and help.](docs/images/case-desk-home.png)](docs/images/case-desk-home.png)
 
 *The example shows Python. Java participants should see Java in the heading.
 Select any image in this guide to enlarge it.*
 
 ### 2. Open a case
 
-Choose **Case board**. You should see **30 requests in five lanes**. Open
-**PA-001 · Mobility assessment** under **Submitted**, then select **Withdraw**.
+Choose **Case board**. You should see **30 requests in five lanes**. Search
+for `PA-001` or `Mobility assessment`, open the card under **Submitted**, then
+select **Withdraw**. If you followed the walkthrough link, PA-001 is already
+filtered for you. Clear the search to see all 30 requests again.
 
 [![PA-001 is in Submitted. Selecting Withdraw displays Not built yet and a reminder to restart the API if the feature is already built.](docs/images/first-case.png)](docs/images/first-case.png)
 
@@ -166,8 +256,8 @@ practice values, not policy. Times vary because the cases are seeded when the AP
 
 | Open | What you should see on a fresh `main` | What to do during the lab |
 | --- | --- | --- |
-| **Kit tracker** | **0 of 7 done**. Six files are missing; the build-only workflow is incomplete. | Select **Handout** next to a check, then **Copy** for the prompt. Save your files and choose **Check files**. |
-| **Feed inspector** | **PASS** and **3** parsed records. | After saving a feed edit, choose **Recheck feed**. If it fails, read the first error and the highlighted line. |
+| **Kit tracker** | **0 of 7 done**. Six files are missing; the build-only workflow is incomplete. | Use **Next** for the first unfinished item or **Handout** beside any check. Copy the prompt, save your files, then select **Check files**. |
+| **Feed inspector** | **PASS** and **3** parsed records. | Save the export and choose **Recheck feed**. If it fails, read the first error and use **Show line** to jump to the highlighted source. |
 
 [![Starter results: Kit tracker shows 0 of 7 and the Handout link; Feed inspector shows PASS for all three records.](docs/images/starter-checks.png)](docs/images/starter-checks.png)
 
@@ -184,6 +274,8 @@ from Lab Setup to the normal coding agent and follow the instructor's slides.
 Each step has a **Prompt**, **Done when** and **Stuck?** section. The [course map](COURSE-MAP.md)
 has the full schedule. The tracker checks file structure, not whether Copilot used
 a rule or a test passed. Check the actual edits and test output too.
+
+[![Day 1: reach four kit items and test Withdraw. Day 2: add the two agents for six items, then the workflow for seven. Verify behavior as well as the counts.](docs/images/guide-checkpoints.png)](docs/images/guide-checkpoints.png)
 
 <details>
 <summary>Day 1: Which files count for my track?</summary>
@@ -220,17 +312,24 @@ If allowed by your team, enable the experimental VS Code **User** setting
 `chat.agentHost.handoffs.enabled` and start a new chat. No button? Select **Test Writer**
 and pass along the finding with `Write tests for each finding above.`
 
+[![CMS Reviewer describes the issue. You choose whether to hand off. Test Writer checks existing tests and adds a focused test.](docs/images/guide-handoff.png)](docs/images/guide-handoff.png)
+
 For the pipeline, enable workflows in **your fork's Actions tab** if allowed.
-Use a practice branch. Review your changes before committing. When the handout
+Use a practice branch. [Save a checkpoint](#save-your-work) first. When the handout
 asks you to publish a commit, confirm `origin` is your fork and run:
 
 ```text
 git push -u origin HEAD
 ```
 
-Open a pull request with **your fork** as the base repository and **`main`**
-as the base branch. Do not send the classroom exercise to the instructor's
-repository. Wait for a passing `ci` run before trying to require it.
+On your fork, select **Pull requests → New pull request**. GitHub may suggest
+the original repository as the destination. **Change the base repository to
+your fork**, set **base** to `main`, and set **compare** to your practice
+branch. Use **compare across forks** if the owner selectors aren't visible.
+Check the changes, then choose **Create pull request**. Wait for `ci` to pass
+once before trying to require it. No merge is needed for the exercise.
+
+[![For your practice pull request, compare a work branch against main. Both owners must be your account, not the instructor.](docs/images/guide-pull-request.png)](docs/images/guide-pull-request.png)
 
 During the feed exercise, keep the typo **local** until `ci` is required.
 Restore the valid feed before finishing. A green tracker doesn't enforce a
@@ -238,13 +337,38 @@ merge rule. If you can't run Actions or edit rules, follow the screen share and
 run the checks locally. GitHub Enterprise Server requires an approved self-hosted
 runner and GitHub Connect or synced copies of the pinned actions.
 
+[![Example of the Day 2 check: line 14 has an invalid XML status, Record 02 remains readable and the inspector returns to PASS after the correction.](docs/images/guide-feed-check.png)](docs/images/guide-feed-check.png)
+
 </details>
+
+## Save your work
+
+**Save** writes your files to disk. **Commit** records a checkpoint on your
+computer. **Push** publishes those commits to GitHub. You do not need to push
+to move from Day 1 to Day 2 on the same computer.
+
+1. In VS Code, choose **File → Save All**. Look at the branch name in the
+   bottom-left corner. Work on a practice branch, not `main`. The Day 1
+   handout suggests `my-level2`.
+2. Open **Source Control** and select each changed file to inspect it.
+   Stage only your lab changes using the **+** beside each file. Leave out
+   credentials, private notes, environment folders and generated files.
+3. Enter a short message such as `Save my Level 2 starter kit`. Select
+   **Commit**, not **Commit & Push** or **Sync Changes**.
+4. In the root terminal, run `git status`. Look for **working tree clean**.
+   If changes remain, review them before switching branches. Don't discard
+   them to make the message disappear.
+
+If you're working from a ZIP, **Save All** and keep that folder. Use a separate
+folder for the Day 2 download.
 
 ## Manual setup
 
 Use this **instead of** Lab Setup. In VS Code, select **Terminal → New Terminal**.
 Start each terminal in the [repository root](#fork-and-open-the-lab). Run one line
-at a time. Stop and read the first error if a command fails.
+at a time. Stop and read the first error if a command fails. In VS Code, the **+**
+in the Terminal panel opens another terminal. Don't stop Terminal 1 to type the
+web commands.
 
 [![Terminal 1 runs either Java on 8080 or Python on 8000. Terminal 2 runs the website in web. Keep both open and browse to 127.0.0.1:5173.](docs/images/two-terminals.png)](docs/images/two-terminals.png)
 
@@ -335,7 +459,7 @@ npm run lint
 npm run build
 ```
 
-Expect **20 web tests** to pass on the starter. The build checks and bundles the
+Expect **23 web tests** to pass on the starter. The build checks and bundles the
 code; it doesn't start the site. In that same `web` terminal, run **one** command
 from the table. `LAB_API_PORT` tells the website which API to contact.
 
@@ -368,11 +492,12 @@ the [agents and pipeline handout](labs/level3-agents-and-pipeline.md).
 <details>
 <summary>Day 2: Start from the completed Level 2 branch without replacing my work</summary>
 
-1. Stop both servers. Save changes and commit your work on your own branch.
+1. Stop both servers. [Save changes and commit your work](#save-your-work) on your own branch.
    Run `git status`. Continue **only if the working tree is clean**.
-2. Run `git remote`. `origin` should be your fork. If you copied only `main`,
-   you can fetch the instructor's other branch by adding a second remote named
-   `upstream`. Run this **only if** `upstream` isn't already set:
+2. Run `git remote`. For a fork, `origin` should be yours. A
+   [direct clone](#clone-without-a-fork) already has `upstream`; skip to step 3.
+   If you copied only `main`, you can get the instructor's other branch by
+   adding a second remote. Run this **only if** `upstream` isn't already set:
 
    ```text
    git remote add upstream https://github.com/pradofernando/cms-copilot-advanced-lab.git
@@ -391,6 +516,8 @@ the [agents and pipeline handout](labs/level3-agents-and-pipeline.md).
    created `my-level3`, use `git switch my-level3` instead of creating it again.
 4. Restart both servers and select **Level 3 (Day 2)** on Home. Confirm the
    kit shows **4 of 7**. Try Withdraw on PA-001 and check the status history.
+   If you run tests, the checkpoint has **20 Java** or **23 Python** tests,
+   plus **23 web** tests. Your own solution may have a different count.
 
 </details>
 
@@ -401,6 +528,10 @@ Extract it to a **different folder**, open that root in VS Code and repeat setup
 
 | What you see | What to try first |
 | --- | --- |
+| **I already have a fork** | Open your fork and use its **Code → HTTPS** address. If you already cloned it, reopen the existing folder instead of cloning again. |
+| **Repository not found** | Check that you replaced `YOUR-FORK-URL`, not the folder name. Copy the address from **Code**, not the browser address ending in `/tree/main`. |
+| **Destination path already exists** | Don't delete that folder. Open it if it contains this lab, or choose a different parent folder before cloning again. |
+| **`code` isn't recognized** | In VS Code select **File → Open Folder** and choose the folder containing both API folders, `labs` and `web`. The clone may already have succeeded. |
 | **Lab Setup isn't in Chat** | Open the root, check sign-in and confirm the [agent file](.github/agents/lab-setup.agent.md) is there. Start a new chat. If policy limits agents, use [manual setup](#manual-setup). |
 | **Start your API** or the wrong track | Check the link for [Java](http://127.0.0.1:8080/api/lab/info) or [Python](http://127.0.0.1:8000/api/lab/info). If it answers, restart Terminal 2 with the matching port, then select **retry**. |
 | **`npm` can't find `package.json`** | Run the web commands in `web`, not the repository root. |
@@ -439,7 +570,7 @@ but Check files still says Incomplete.”
 | Resource | What it's for |
 | --- | --- |
 | [Java commands](api/AGENTS.md) · [Python commands](api-python/AGENTS.md) | Folder maps, tests and startup. For Java style checks, use `.\mvnw.cmd -B checkstyle:check` or `./mvnw -B checkstyle:check` in `api`. |
-| [Web app](web/src) · [Lab hints](web/src/lab/hints.ts) | Case desk, setup messages and track-specific hints. |
+| [Web app](web/src) · [Walkthrough](web/src/lab/lessons.ts) · [Lab hints](web/src/lab/hints.ts) | Case desk, guided examples, setup messages and track-specific hints. |
 | [Shared migrations](db/migrations) | Both tracks load the same synthetic cases into H2 (Java) or SQLite (Python). |
 | [Vendor export](feeds/vendor-export.xml) · [XML schema](feeds/schema/vendor-export.xsd) | The three-record feed and its validation rules. You don't need `xmllint` to run the API tests locally. |
 | [PA-07: Withdraw](backlog/PA-07-withdraw-request.md) · [PA-12: Decision reasons](backlog/PA-12-decision-reasons.md) | The Day 1 feature and the Day 2 planning exercise. |

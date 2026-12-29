@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useRead } from "./api";
 import { Icon, LoadStatus, PageTitle } from "./ui";
 
@@ -11,6 +12,8 @@ type Summary = {
 export function Feed() {
   const result = useRead<Summary>("/api/feed/summary");
   const feed = result.data;
+  const fault = useRef<HTMLSpanElement>(null);
+  const lines = feed ? (feed.error ? feed.xml : feed.xml.trimEnd()).split(/\r?\n/) : [];
   return (
     <>
       <PageTitle title="Feed inspector" action="Recheck feed" refresh={result.refresh} />
@@ -26,9 +29,23 @@ export function Feed() {
             <div>
               <h2>Schema validation</h2>
               {feed.error ? (
-                <p>
-                  <b>Line {feed.error.line}:</b> {feed.error.message}
-                </p>
+                <>
+                  <p>
+                    <b>Line {feed.error.line}:</b> {feed.error.message}
+                  </p>
+                  {feed.error.line > 0 && feed.error.line <= lines.length && (
+                    <button
+                      className="text-button"
+                      onClick={() => {
+                        fault.current?.focus({ preventScroll: true });
+                        fault.current?.scrollIntoView({ block: "center", inline: "nearest" });
+                      }}
+                    >
+                      Show line {feed.error.line}
+                      <Icon name="down" size={16} />
+                    </button>
+                  )}
+                </>
               ) : (
                 <p>All {feed.records.length} records match vendor-export.xsd.</p>
               )}
@@ -41,16 +58,21 @@ export function Feed() {
                 vendor-export.xml
               </h2>
               <pre tabIndex={0} aria-label="XML source with line numbers">
-                {feed.xml
-                  .trimEnd()
-                  .split(/\r?\n/)
-                  .map((line, index) => (
-                    <span key={index} className={feed.error?.line === index + 1 ? "fault" : ""}>
+                {lines.map((line, index) => {
+                  const hasError = feed.error?.line === index + 1;
+                  return (
+                    <span
+                      key={index}
+                      className={hasError ? "fault" : ""}
+                      ref={hasError ? fault : undefined}
+                      tabIndex={hasError ? -1 : undefined}
+                    >
                       <span aria-hidden="true">{index + 1}</span>
                       {line}
                       {"\n"}
                     </span>
-                  ))}
+                  );
+                })}
               </pre>
             </section>
             <section className="parsed">

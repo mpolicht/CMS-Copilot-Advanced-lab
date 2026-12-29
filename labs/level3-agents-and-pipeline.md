@@ -4,10 +4,24 @@ Day 2 of GitHub Copilot Advanced Lab for Centers for Medicare & Medicaid Service
 (CMS) developers. Virtual, **9:00 AM-12:00 PM Eastern Time (ET)**. Use your fork
 and synthetic examples only. Never send private data to a chat or workflow.
 
+**Original course:** [pradofernando/CMS-Copilot-Advanced-lab](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main)
+· [First time here? Fork and clone](../README.md#fork-and-open-the-lab)
+· [Day 2 checkpoint](../README.md#fell-behind)
+
 ## 9:00 - Recap and catch-up
 
 **Prompt:** Save your work, choose Lab Setup in Visual Studio Code (VS Code)
 and send `Set me up for Level 3.`
+
+| Your starting point | What to do |
+| --- | --- |
+| Yesterday's kit and Withdraw both work | Open the same folder and keep your practice branch. |
+| The kit is missing or the button still isn't built | Save and commit your work. Follow the [checkpoint steps](../README.md#fell-behind) to create `my-level3`. |
+| You have no fork | Use the [local-only route](../README.md#clone-without-a-fork) or [Day 2 ZIP](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/archive/refs/heads/level2-complete.zip). Skip remote writes and follow the demo. |
+
+On Home choose **Today’s lab → Level 3 (Day 2)**. Open **Kit tracker**.
+The first four rows should be done. **Next: CMS Reviewer** opens the first
+exercise. The tabs change the handout, not your Git branch or API.
 
 **Done when:** Kit tracker shows four Level 2 items done. Withdraw works on
 an open case. Stay on your own branch if you are ready.
@@ -62,6 +76,9 @@ fix. Do not edit the files you review or run commands.`
 finding. It should explain a fix without applying it. Check the actual tools
 available and confirm no edits appeared. Kit tracker shows the reviewer done.
 
+**Check:** The count is now **5 of 7**. A useful finding names a file and line,
+what could go wrong and a proposed fix. A review is not permission to apply it.
+
 **Stuck?** Start with `tools: ['read', 'search']`. Kit tracker also accepts a
 comma-separated string. The only optional extra is `request_agent_handoff`.
 Select the new workspace agent, not the default coding agent.
@@ -72,7 +89,9 @@ Select the new workspace agent, not the default coding agent.
 named Test Writer. Allow reading, searching, editing tests and running approved
 test commands. Never change production code.`
 
-Add this block to **CMS Reviewer's frontmatter**, between the `---` lines:
+In **Kit tracker → Test Writer → Handout**, use **Copy** beside the block
+below to keep the indentation. Paste it into **CMS Reviewer's frontmatter**,
+between the `---` lines, not into the Test Writer file:
 
 ```yaml
 handoffs:
@@ -86,10 +105,13 @@ In Copilot sessions the button needs the experimental User setting
 start a new chat. No button? Select Test Writer and send the same prompt.
 
 **Done when:** Both agents are selectable. You choose whether to hand off.
-The reviewer still cannot edit files or run commands.
+The reviewer still cannot edit files or run commands. Select **Check files**
+and look for **6 of 7**.
 
 **Stuck?** Check the indentation and the exact name `Test Writer`. If switching
 manually, include the review findings with the prompt.
+
+![CMS Reviewer reports the risk. You choose the handoff. Test Writer adds a focused test, then you check the changed files and output.](../docs/images/guide-handoff.png)
 
 ### 10:00 - Step 3: review, hand off, test
 
@@ -168,6 +190,12 @@ The pinned action versions need GitHub Connect or a synced copy on GHES.
 Use only trusted code on that runner. If you cannot run Actions or change rules,
 follow the instructor's demo and use the local checks below.
 
+**10:40 - Check the destination.** Use your fork and a practice branch, not
+`main`. Check the branch in VS Code's bottom-left corner. If you have only
+`upstream` or a ZIP, follow the local steps and skip GitHub changes.
+
+![The base repository is your fork and the base branch is main. Compare the practice branch from the same fork, not a branch on the instructor's repository.](../docs/images/guide-pull-request.png)
+
 1. **10:45 - See what build-only misses.** Open `.github/workflows/ci.yml` on a
    practice branch in your fork. The continuous integration (CI) job uses
    `-DskipTests`. It can package the app without testing behavior, linting the code
@@ -181,11 +209,14 @@ follow the instructor's demo and use the local checks below.
    Use `libxml2-utils` on a hosted Ubuntu runner if needed. Ask the administrator
    for `xmllint` on a managed runner. Review and commit the changes. Confirm
    `origin` is your fork. If allowed, push with `git push -u origin HEAD`.
-   Open a pull request (PR) **to your fork's `main`**, not
-   to the classroom repository. Wait for `ci` to pass. Kit tracker should show 7 of 7.
+   In your fork, select **Pull requests → New pull request**. Open a pull request
+   (PR) **to your fork's `main`**, not the classroom repository. Use your work
+   branch as **compare**. Check both owners before selecting **Create pull request**.
+   Wait for `ci` to pass. Kit tracker should show 7 of 7.
 3. **11:00 - Break the feed locally.** In `feeds/vendor-export.xml`, change only
    `authStatus` on line **14** from `PENDED` to `PENDNG`. Save, select **Recheck feed**
-   and run the local checks below. Expect FAIL at line 14. Keep the typo local for now.
+   and run the local checks below. Expect FAIL at line 14. Choose **Show line 14**
+   and compare the highlighted value to Record 02. Keep the typo local for now.
 4. **11:05 - Make ci required.** On your fork, go to **Settings > Rules > Rulesets**.
    Create a branch ruleset, target the default branch, require status checks,
    add the check named `ci`, set enforcement to **Active** and save. Do not change
@@ -202,6 +233,8 @@ follow the instructor's demo and use the local checks below.
 **Done when:** You saw a real fail then pass and can distinguish a workflow that
 runs from a check that blocks merging. If remote checks are unavailable, show the
 two local results and identify the unverified rule.
+
+![The inspector points to the misspelled status on line 14. After restoring PENDED, rechecking the feed shows PASS for all three records.](../docs/images/guide-feed-check.png)
 
 **Stuck?** In `api`, use `.\mvnw.cmd -B test` on Windows or `./mvnw -B test`
 on macOS/Linux. This includes `FeedSchemaTest`. No local `xmllint` is required.

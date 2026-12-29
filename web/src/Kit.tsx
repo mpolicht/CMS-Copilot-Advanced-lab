@@ -1,5 +1,5 @@
 import { useRead } from "./api";
-import { Handout } from "./lab/Handout";
+import { GuideImage, Handout } from "./lab/Handout";
 import type { Level } from "./lab/hints";
 import { Icon, LoadStatus, PageTitle } from "./ui";
 
@@ -68,6 +68,7 @@ export function Kit({ section }: { section: string | undefined }) {
   const selected = steps.find((step) => `${step.level}-${step.time}` === section);
   if (selected) return <Handout step={selected} track={items ? (python ? "Python" : "Java") : undefined} />;
   const count = items?.filter((item) => item.valid).length ?? 0;
+  const next = steps.find((step) => !items?.some((item) => item.path === step.path && item.valid));
   return (
     <>
       <PageTitle title="Kit tracker" action="Check files" refresh={result.refresh} />
@@ -75,11 +76,22 @@ export function Kit({ section }: { section: string | undefined }) {
         <LoadStatus {...result} />
       ) : (
         <>
-          <div className="kit-progress sheet" role="status">
-            <strong>
+          <div className="kit-progress sheet">
+            <strong role="status">
               {count} of {steps.length} done
             </strong>
             <progress value={count} max={steps.length} aria-label="Kit progress" />
+            {next ? (
+              <a className="text-button" href={`#kit/${next.level}-${next.time}`}>
+                Next: {next.title}
+                <Icon name="arrow" size={17} />
+              </a>
+            ) : (
+              <span className="kit-ready">
+                <Icon name="check" size={18} />
+                Kit complete
+              </span>
+            )}
           </div>
           {([2, 3] as const).map((level) => (
             <section key={level} className="kit-section">
@@ -114,6 +126,24 @@ export function Kit({ section }: { section: string | undefined }) {
               </ul>
             </section>
           ))}
+          <details className="fork-help sheet">
+            <summary>
+              <Icon name="route" />
+              What counts toward my kit?
+              <Icon name="down" size={18} />
+            </summary>
+            <div>
+              <GuideImage
+                name="guide-checkpoints"
+                alt="Day 1: team rules, two language rules and a skill make four checks. Day 2: two agents and the workflow bring the total to seven."
+              />
+              <p>
+                Check files after each save. A completed item means its file passed a basic check. Try
+                Withdraw and run your tests separately. The tracker doesn’t run code or check your GitHub
+                settings.
+              </p>
+            </div>
+          </details>
         </>
       )}
     </>

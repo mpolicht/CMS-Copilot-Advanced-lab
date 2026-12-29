@@ -19,7 +19,7 @@ export function Cover() {
           <stop offset="1" stopColor="#0a192c" />
         </linearGradient>
       </defs>
-      <rect x="16" y="14" width="450" height="260" fill="url(#dots)" />
+      <rect x="16" y="14" width="450" height="260" fill="url(#dots)" opacity=".65" />
       <g stroke="currentColor" opacity=".5">
         <circle cx="255" cy="145" r="136" strokeDasharray="2 6" />
         <circle cx="255" cy="145" r="119" />
@@ -29,7 +29,7 @@ export function Cover() {
           strokeWidth="2"
         />
       </g>
-      <path d="M99 242h298l-51 13H83z" fill="#061224" opacity=".25" />
+      <path d="M99 242h298l-51 13H83z" fill="#061224" opacity=".18" />
       <g transform="rotate(-9 224 152)" strokeLinejoin="round">
         <rect
           x="104"
@@ -49,7 +49,7 @@ export function Cover() {
           strokeWidth="2"
         />
         <path d="M117 178V79h188v106z" fill="#aac0d2" stroke="#182d41" strokeWidth="2" />
-        <g transform="rotate(6 209 96)">
+        <g className="case-paper" transform="rotate(6 209 96)">
           <path d="M132 170V50q0-6 6-6h148l20 21v114z" fill="url(#paper)" stroke="#273b4f" strokeWidth="2" />
           <path d="M286 44v22h20" fill="#abbcca" stroke="#708697" strokeWidth="1.5" />
           <path d="M147 61h42m-42 9h82m-82 9h62" stroke="#536679" strokeWidth="4" />
@@ -65,7 +65,10 @@ export function Cover() {
         <path d="m99 122 208 1M112 205l125 1" stroke="#9e601f" strokeWidth="1.6" opacity=".55" />
         <g transform="translate(113 139) skewX(10)" fill="#192b40">
           <rect width="85" height="40" rx="4" fill="#ffe2a1" stroke="#cc842d" />
-          <path d="M11 10h30v5H11zM11 22h61v2H11zm0 6h42v2H11z" />
+          <text x="10" y="21" fontFamily="var(--mono)" fontWeight="bold" fontSize="17">
+            PA-001
+          </text>
+          <path d="M11 28h61v2H11z" />
           <path d="M107 6v24m4-24v24m7-24v24m4-24v24m10-24v24" stroke="#764516" strokeWidth="2" />
         </g>
       </g>
@@ -94,9 +97,39 @@ export function Cover() {
         <circle r="5.5" fill="#ffba4b" stroke="#13273e" strokeWidth="2" />
       </g>
       <g fill="var(--accent)">
-        <path d="m357 27 3 10 11 3-11 3-3 11-3-11-10-3 10-3zM69 157l3 7 7 3-7 2-3 8-2-8-8-2 8-3z" />
+        <path d="m319 13 3 10 11 3-11 3-3 11-3-11-10-3 10-3zM61 112l3 7 7 3-7 2-3 8-2-8-8-2 8-3z" />
         <circle cx="432" cy="144" r="3.3" />
         <circle cx="104" cy="55" r="2.8" />
+      </g>
+      <g stroke="#ffbe55" strokeWidth="1.8" strokeDasharray="4 6" strokeLinecap="round">
+        <path d="M98 130H78q-30 0-30 30v24M330 101h32q32 0 32-27" />
+      </g>
+      <g className="code-tile">
+        <g transform="translate(354 19) rotate(9 36 36)">
+          <rect x="1" y="5" width="76" height="66" rx="14" fill="#0a192c" stroke="#64829e" />
+          <rect width="76" height="66" rx="14" fill="url(#dial)" stroke="#94abc3" strokeWidth="1.5" />
+          <path
+            d="M23 25 13 33l10 8m30-16 10 8-10 8M43 17 33 49"
+            stroke="#ffd083"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="4"
+          />
+        </g>
+      </g>
+      <g className="check-tile">
+        <g transform="translate(23 170) rotate(-10 34 35)">
+          <rect x="1" y="5" width="78" height="61" rx="12" fill="#0b192a" stroke="#728aa6" />
+          <rect width="78" height="61" rx="12" fill="url(#dial)" stroke="#9eb3c8" strokeWidth="1.5" />
+          <path
+            d="m13 18 5 5 9-10m-14 28 5 5 9-10"
+            stroke="#ffbe55"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path d="M37 19h26M37 42h19" stroke="#e0eaf4" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
       </g>
     </svg>
   );

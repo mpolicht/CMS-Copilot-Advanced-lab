@@ -5,10 +5,26 @@ Day 1 of GitHub Copilot Advanced Lab for Centers for Medicare & Medicaid Service
 Follow the slides. Use your fork, one track and only synthetic data. Keep older
 examples intact: the rules you write today apply to **new code only**.
 
+**Start here:** [Original advanced lab on GitHub](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main)
+→ [Fork and clone in five steps](../README.md#fork-and-open-the-lab)
+→ [Check your screen](../README.md#check-your-screen).
+If you can't fork, [clone for local practice](../README.md#clone-without-a-fork)
+or [download a ZIP](../README.md#download-a-zip). You only need one copy.
+
 ## 9:00 - Welcome
 
 **Prompt:** Select Lab Setup in Visual Studio Code (VS Code) and send:
 `Set me up for Level 2.` Choose Java or Python.
+
+![Open the lab root, not just api or api-python. In VS Code Chat, choose Lab Setup and send Set me up for Level 2.](../docs/images/guide-setup.png)
+
+1. Open **Home → Today’s lab → Level 2 (Day 1)**. Confirm the track matches
+   your choice. The browser is where you try the app. Use VS Code Chat for the prompts.
+2. Choose **Start walkthrough → The case**. Switch between **Starter** and
+   **Your goal**. The examples are previews. They don't edit the project.
+3. Choose **Find PA-001 on the board**, open the card and try **Withdraw**.
+   “Not built yet” is expected. Close the drawer and clear the search to see
+   all 30 cases. Leave the feature for step 4.
 
 **Done when:** Home names the right track, the board has 30 cases, Feed inspector
 says PASS and Kit tracker says 0 of 7. Try Withdraw once to see the starting state.
@@ -100,8 +116,19 @@ If the organization disables a feature, follow the screen share and keep notes.
 ## 10:45 - Lab: build a team starter kit (until 11:25)
 
 **Prompt:** `Inspect the project and propose four small checkpoints for PA-07.
-Do not edit yet.` Use your fork. Start a work branch such as `git switch -c my-level2`
-if using Git. Keep the call open and check Kit tracker after each save.
+Do not edit yet.`
+
+**Before editing:** In a terminal at the project root, run `git status`.
+If you're on a clean `main`, create a work branch with `git switch -c my-level2`.
+If you already created it, use `git switch my-level2` from a clean working tree.
+Skip Git commands for a ZIP. No publishing is required today.
+
+**For each step:** Copy the prompt into a coding chat, inspect the proposed
+edits, save only the intended files, then select **Kit tracker → Check files**.
+Use **Next** to open the first unfinished file check. **Step 4 is a behavior
+check**, not another file. At 4 of 7, stay on this handout for step 4.
+
+![The tracker counts one shared rules file, two file-specific rules and one skill on Day 1. Verify the button separately before moving on.](../docs/images/guide-checkpoints.png)
 
 **Done when:** You have one API track selected, the [story](../backlog/PA-07-withdraw-request.md)
 open and a clean starting point.
@@ -117,6 +144,10 @@ member data in logs. Do not change existing code.`
 
 **Done when:** You chose one logging, error and route convention, included test
 expectations and saved the file. Kit tracker shows one completed item.
+
+**Try a quick check:** Open the new file in Explorer. Could a teammate follow
+each rule without asking which example you meant? Replace “log the usual way”
+with a decision a reviewer can actually check.
 
 **Stuck?** Look for the controller that maps an exception to a structured 404.
 Compare the three older route spellings with `/api/prior-auths`. Keep specific
@@ -136,6 +167,10 @@ language rules out of the shared file.
 **Done when:** Both rules match real files and Kit tracker shows three items done.
 Open a matching file in a new chat, ask for an example without editing and check References.
 
+**Try it:** Open `PriorAuthService.java` for Java or `api-python/cases.py` for Python.
+Ask which rule applies and why. Repeat with `web/src/Board.tsx`. The web rule
+should cover that file even when the API track is Python.
+
 **Stuck?** Put the quoted patterns between `---` lines. Use `applyTo: 'api/**/*.java'`
 for Java or `applyTo: 'api-python/**/*.py'` for Python. Both tracks use
 `applyTo: 'web/src/**/*.ts,web/src/**/*.tsx'` for TypeScript.
@@ -152,6 +187,10 @@ one small local template. Do not implement PA-07.`
 **Done when:** The name is `add-endpoint`, the description explains when to
 use it, and Kit tracker shows four items done. Type `/` in a new chat and look
 for the skill. Cancel without invoking it.
+
+**Check the difference:** Seeing a skill in the menu means it can be found.
+The next step checks whether Copilot uses it for a normal request. Don't paste
+the skill into that chat.
 
 **Stuck?** Check the exact folder and file names, lowercase letters and hyphens,
 and the two `---` lines. Check that the description is not empty.
@@ -171,6 +210,12 @@ test output. Java uses SLF4J without member data, `NotFoundException` and JUnit 
 Python uses `logging`, `NotFound` and pytest. Restart the API. Withdraw PA-001:
 the card moves into a new lane and the drawer includes a new event.
 
+| After restarting your API | What should happen |
+| --- | --- |
+| Open PA-001 and choose Withdraw | One new event appears. Close the drawer and find the case in Withdrawn. |
+| Open PA-004, which is already approved | Withdrawal is rejected. The decision and history stay intact. |
+| Check Kit tracker | Still 4 of 7. The button is not a file check. Read the code and test results too. |
+
 **Stuck?** In `api`, run `.\mvnw.cmd -B test` on Windows or `./mvnw -B test` on macOS/Linux.
 For Python use the root virtual environment's `python -m pytest -q` in `api-python`.
 If the button still shows the hint, check the running track, restart it and
@@ -183,6 +228,10 @@ rule that helped and one that needs tightening. Do not edit.`
 
 **Done when:** You can show one reference, one changed behavior and one test
 result. A green file check alone is not enough.
+
+**Before leaving:** [Save and commit your work locally](../README.md#save-your-work).
+Write down the branch name. Tomorrow, open that same folder and use
+**Level 3 (Day 2)**. Don't start over if your kit and Withdraw already work.
 
 **Stuck?** Use this shared prompt: `I'm on Level 2, step ___. I expected Copilot
 to ___ but it ___. Which customization file should have applied? Don't edit anything.`

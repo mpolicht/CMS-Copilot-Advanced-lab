@@ -1,5 +1,24 @@
 import { expect, it } from "vitest";
-import { lanesFor, turnaround, type PriorAuthRequest } from "./cases";
+import { lanesFor, matchesCase, turnaround, type PriorAuthRequest } from "./cases";
+
+it("finds the walkthrough case by number without also matching cases 10 and 11", () => {
+  const cases = [1, 10, 11].map((id) => ({
+    id,
+    serviceCode: "LAB-01",
+    serviceDescription: "Mobility assessment",
+  }));
+  for (const input of ["PA-001", "  pa1 ", "1"]) {
+    expect(cases.filter((item) => matchesCase(item, input)).map((item) => item.id)).toEqual([1]);
+  }
+});
+
+it("searches service codes and descriptions without case sensitivity", () => {
+  const item = { id: 3, serviceCode: "LAB-03", serviceDescription: "Imaging review" };
+  expect(matchesCase(item, "IMAGING")).toBe(true);
+  expect(matchesCase(item, " lab-03 ")).toBe(true);
+  expect(matchesCase(item, "therapy")).toBe(false);
+  expect(matchesCase(item, "")).toBe(true);
+});
 
 it("shows the extra lane only after the first withdrawal", () => {
   expect(lanesFor([{ status: "PENDED" }])).not.toContain("WITHDRAWN");
