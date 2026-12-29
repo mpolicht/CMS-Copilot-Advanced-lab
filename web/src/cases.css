@@ -411,7 +411,8 @@ dd {
 .source h2 {
   font-size: 1rem;
 }
-.feed-help summary {
+.feed-help summary,
+.kit-help summary {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -421,7 +422,8 @@ dd {
   font-weight: 600;
   list-style: none;
 }
-.feed-help summary:hover {
+.feed-help summary:hover,
+.kit-help summary:hover {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
@@ -500,6 +502,16 @@ dd {
 .source .fault span {
   color: var(--accent);
 }
+.source pre > span:focus {
+  background: var(--solid);
+  color: var(--on-solid);
+  box-shadow: inset 4px 0 currentColor;
+  outline-offset: -3px;
+}
+.source pre > span:focus span {
+  color: inherit;
+  border-color: currentColor;
+}
 .parsed {
   min-width: 0;
 }
@@ -518,6 +530,18 @@ dd {
 .parsed dt {
   overflow-wrap: anywhere;
   min-width: 0;
+}
+.field-jump {
+  min-height: 24px;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.22em;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+}
+.field-jump:is(:hover, :focus-visible) {
+  text-decoration-style: solid;
+  background: var(--accent-bg);
 }
 
 .kit,
@@ -559,6 +583,44 @@ progress::-moz-progress-bar {
   gap: 6px;
   color: var(--good);
   font-weight: 600;
+}
+.kit-help {
+  flex-basis: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  font-size: 0.94rem;
+}
+.kit-help label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 8px 0 12px;
+  font-weight: 600;
+}
+.kit-help select {
+  max-width: 100%;
+  min-height: 40px;
+  padding-inline: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--control);
+  border-radius: 9px;
+}
+.kit-help .copy-line {
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--inset);
+  border-radius: 10px;
+}
+.kit-help .copy-line p span {
+  color: var(--ink);
+}
+.kit-help > p {
+  margin-top: 10px;
+  color: var(--muted);
 }
 .kit-section h2 {
   margin: 32px 0 15px;

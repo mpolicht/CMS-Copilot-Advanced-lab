@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { useRead } from "./api";
 import { GuideImage, Handout } from "./lab/Handout";
 import type { Level } from "./lab/hints";
-import { GuideItem, Icon, LoadStatus, PageTitle } from "./ui";
+import { CopyLine, GuideItem, Icon, LoadStatus, PageTitle } from "./ui";
 
 type Item = { path: string; present: boolean; valid: boolean };
 type Step = { path: string; title: string; done: string; level: Level; time: string };
@@ -62,13 +63,24 @@ function stepsFor(python: boolean): Step[] {
 
 export function Kit({ section }: { section: string | undefined }) {
   const result = useRead<Item[]>("/api/lab/kit");
+  const [helpPath, setHelpPath] = useState("");
   const items = result.data;
   const python = items?.some((item) => item.path === ".github/instructions/python.instructions.md") ?? false;
-  const steps = stepsFor(python);
+  const track = python ? "Python" : "Java";
+  const steps = stepsFor(python).map((step) => {
+    const item = items?.find((item) => item.path === step.path);
+    return { ...step, status: item?.valid ? "Done" : item?.present ? "Incomplete" : "Missing" };
+  });
   const selected = steps.find((step) => `${step.level}-${step.time}` === section);
-  if (selected) return <Handout step={selected} track={items ? (python ? "Python" : "Java") : undefined} />;
-  const count = items?.filter((item) => item.valid).length ?? 0;
-  const next = steps.find((step) => !items?.some((item) => item.path === step.path && item.valid));
+  if (selected) return <Handout step={selected} track={items ? track : undefined} />;
+  const unfinished = steps.filter((step) => step.status !== "Done");
+  const count = steps.length - unfinished.length;
+  const next = unfinished[0];
+  const help = unfinished.find((step) => step.path === helpPath) ?? next;
+  const verb = help?.title.endsWith("s") ? "show" : "says";
+  const message = help
+    ? `Day ${help.level === 2 ? 1 : 2} · ${track} · ${count}/${steps.length} · ${help.title} ${verb} ${help.status} after Check files.`
+    : "";
   return (
     <>
       <PageTitle title="Kit tracker" action="Check files" refresh={result.refresh}>
@@ -109,6 +121,30 @@ export function Kit({ section }: { section: string | undefined }) {
                 Kit complete
               </span>
             )}
+            {help && (
+              <details className="kit-help">
+                <summary>
+                  <Icon name="prompt" size={18} />
+                  Copy help request
+                  <Icon name="down" size={16} />
+                </summary>
+                <label>
+                  Unfinished check
+                  <select value={help.path} onChange={(event) => setHelpPath(event.target.value)}>
+                    {unfinished.map((step) => (
+                      <option key={step.path} value={step.path}>
+                        {step.title} · {step.status}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <CopyLine key={message} prompt={message} label="help request" />
+                <p>
+                  Review the message, then paste it privately to your instructor. Nothing is sent
+                  automatically.
+                </p>
+              </details>
+            )}
           </div>
           {([2, 3] as const).map((level) => (
             <section key={level} className="kit-section">
@@ -119,14 +155,14 @@ export function Kit({ section }: { section: string | undefined }) {
                 {steps
                   .filter((step) => step.level === level)
                   .map((step) => {
-                    const item = items.find((item) => item.path === step.path);
+                    const complete = step.status === "Done";
                     return (
-                      <li key={step.path} className={item?.valid ? "complete" : ""}>
-                        <div className="box">{item?.valid && <Icon name="check" size={17} />}</div>
+                      <li key={step.path} className={complete ? "complete" : ""}>
+                        <div className="box">{complete && <Icon name="check" size={17} />}</div>
                         <div>
                           <h3>
                             {step.title}
-                            <span>{item?.valid ? "Done" : item?.present ? "Incomplete" : "Missing"}</span>
+                            <span>{step.status}</span>
                           </h3>
                           <code>{step.path}</code>
                           <p>{step.done}</p>
