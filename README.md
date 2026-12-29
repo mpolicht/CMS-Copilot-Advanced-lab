@@ -7,7 +7,7 @@ On Day 1, teach Copilot how your team writes code. On Day 2, give a reviewer and
 a test writer separate jobs, then see how a failing check can block a merge.
 The app runs on your computer. You don't need a previous lab, a cloud deployment or a database server.
 
-**Original course repository:** [pradofernando/CMS-Copilot-Advanced-lab · main](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main)
+**Original course repository:** [pradofernando/CMS-Copilot-Advanced-lab · main](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main) · [Which branch should I use?](#which-branch-should-i-use)
 
 **First time here?** [Check your tools](#before-the-call) → [Follow the five steps](#fork-and-open-the-lab) → [Check your screen](#check-your-screen).
 
@@ -66,6 +66,30 @@ language you want to practice. Everyone uses the same web app and handouts.
 | --- | --- | --- | --- |
 | **Java** | Java Development Kit (JDK) **21**, including the compiler. The Maven wrapper is included. | `java -version` and `javac -version` | [api](api) |
 | **Python** | Python **3.11 or newer**, including `venv` and `pip`. No Java required. | Windows: `py -3 --version` · macOS/Linux: `python3 --version` | [api-python](api-python) |
+
+## Which branch should I use?
+
+A **branch** is a version of the project. The course has two branches, and both
+include Java and Python. Choosing a day in Case desk does **not** switch Git branches.
+
+| Course branch | When to use it | What you'll see |
+| --- | --- | --- |
+| [`main`](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main) | **Day 1 (Level 2).** Fork this default branch. | **0 of 7 done**. Withdraw says **Not built yet**. You'll build the kit and the feature. |
+| [`level2-complete`](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/level2-complete) | **Day 2 (Level 3) catch-up.** Use it if you missed or didn't finish Day 1. | **4 of 7 done**. The rules, skill and working Withdraw feature are included. You still build the agents and pipeline checks. |
+
+**Where do I make my changes?** Create a practice branch in your clone.
+These are suggested names, not branches you need to find on the course page:
+
+- **`my-level2`**: Create it from `main` when the [Day 1 handout](labs/level2-starter-kit.md)
+  asks. If you finish Day 1 with **4 of 7 done and a working Withdraw button**,
+  keep using this branch on Day 2.
+- **`my-level3`**: Only for catch-up. [Save your work](#save-your-work), then
+  [follow the checkpoint steps](#fell-behind) to create it from `level2-complete`.
+  This works even if you copied only `main` when you forked.
+
+Run `git branch --show-current` to check which branch you're on. For the Day 2
+pull request, use **your fork** for both sides: **base** = `main`, **compare** =
+your practice branch.
 
 ## Fork and open the lab
 
