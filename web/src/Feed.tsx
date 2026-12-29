@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useRead } from "./api";
 import { GuideItem, Icon, LoadStatus, PageTitle } from "./ui";
 
@@ -8,6 +8,30 @@ type Summary = {
   error: { line: number; message: string } | null;
   records: Record<string, string>[];
 };
+
+function fieldLines(xml: string) {
+  // The API parses the values. Index the flat export by record and tag, since values can repeat.
+  const records: Map<string, number>[] = [];
+  let record: Map<string, number> | undefined;
+  let line = 1;
+  const tokens = /<!--.*?-->|<!\[CDATA\[.*?\]\]>|<\?.*?\?>|<(\/?)([\w:.-]+)|\n/gs;
+  for (const [token, closing, tag] of xml.matchAll(tokens)) {
+    if (tag === "authorization") {
+      record = closing ? undefined : new Map();
+      if (record) records.push(record);
+    } else if (tag && !closing) {
+      record?.set(tag, line);
+    }
+    line += token.split("\n").length - 1;
+  }
+  return records;
+}
+
+function showLine(line: number) {
+  const source = document.getElementById(`xml-line-${line}`);
+  source?.focus({ preventScroll: true });
+  source?.scrollIntoView({ block: "center", inline: "nearest" });
+}
 
 function FeedHelp({ question, children }: { question: string; children: ReactNode }) {
   return (
@@ -23,8 +47,8 @@ function FeedHelp({ question, children }: { question: string; children: ReactNod
 export function Feed() {
   const result = useRead<Summary>("/api/feed/summary");
   const feed = result.data;
-  const fault = useRef<HTMLSpanElement>(null);
   const lines = feed ? (feed.error ? feed.xml : feed.xml.trimEnd()).split(/\r?\n/) : [];
+  const locations = feed ? fieldLines(feed.xml) : [];
   const errorLine = feed?.error?.line;
   const canShowLine = errorLine !== undefined && errorLine > 0 && errorLine <= lines.length;
   return (
@@ -55,8 +79,8 @@ export function Feed() {
           </p>
         ) : (
           <p>
-            <strong>Try this:</strong> Compare <code>authStatus</code> on line 14 of the sample with Record
-            02. <code>PENDED</code> is valid. <code>PENDNG</code> isn’t.
+            <strong>Try this:</strong> Select <code>PENDED</code> in Record 02 to highlight line 14 of the
+            sample. <code>PENDED</code> is valid. <code>PENDNG</code> isn’t.
           </p>
         )}
       </PageTitle>
@@ -91,13 +115,7 @@ export function Feed() {
                 )}
               </p>
               {canShowLine && (
-                <button
-                  className="text-button"
-                  onClick={() => {
-                    fault.current?.focus({ preventScroll: true });
-                    fault.current?.scrollIntoView({ block: "center", inline: "nearest" });
-                  }}
-                >
+                <button className="text-button" onClick={() => showLine(errorLine)}>
                   Show line {errorLine}
                   <Icon name="down" size={16} />
                 </button>
@@ -146,9 +164,9 @@ export function Feed() {
                   return (
                     <span
                       key={index}
+                      id={`xml-line-${index + 1}`}
                       className={hasError ? "fault" : ""}
-                      ref={hasError ? fault : undefined}
-                      tabIndex={hasError ? -1 : undefined}
+                      tabIndex={-1}
                     >
                       <span aria-hidden="true">{index + 1}</span>
                       {line}
@@ -164,8 +182,8 @@ export function Feed() {
                   Parsed records <span>{feed.records.length}</span>
                 </h2>
                 <p>
-                  Each card shows one request. The count tells you how many the app could read, even if
-                  validation failed.
+                  Each card is one request the app could read, even on FAIL. Select a value to find its XML
+                  line.
                 </p>
                 <FeedHelp question="What do the fields mean?">
                   <dl>
@@ -191,12 +209,29 @@ export function Feed() {
                 <article className="sheet" key={index}>
                   <h3>Record {String(index + 1).padStart(2, "0")}</h3>
                   <dl>
-                    {Object.entries(record).map(([field, text]) => (
-                      <div key={field}>
-                        <dt>{field}</dt>
-                        <dd>{text}</dd>
-                      </div>
-                    ))}
+                    {Object.entries(record).map(([field, text]) => {
+                      const line = locations[index]?.get(field);
+                      return (
+                        <div key={field}>
+                          <dt>{field}</dt>
+                          <dd>
+                            {line && text.trim() ? (
+                              <button
+                                type="button"
+                                className="field-jump"
+                                aria-controls={`xml-line-${line}`}
+                                title={`Show ${field} on XML line ${line}`}
+                                onClick={() => showLine(line)}
+                              >
+                                {text}
+                              </button>
+                            ) : (
+                              text
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
                   </dl>
                 </article>
               ))}

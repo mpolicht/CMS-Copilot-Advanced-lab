@@ -290,6 +290,13 @@ practice values, not policy. Times vary because the cases are seeded when the AP
 
 [![Starter results: Kit tracker shows 0 of 7 and the Handout link; Feed inspector shows PASS for all three records.](docs/images/starter-checks.png)](docs/images/starter-checks.png)
 
+**Stuck on a kit check?** Save your work and select **Check files**. Expand
+**Copy help request**, choose an unfinished check and review the message.
+Select **Copy** and paste it privately to your instructor. Nothing is sent
+automatically. The message includes only the check's day, your track, the kit
+score, the check name and its status. Leave personal details, case data and
+logs out of the chat.
+
 #### Why do we use XML?
 
 Imagine a vendor sends three requests in a file. How can we tell whether our
@@ -309,8 +316,9 @@ build can miss a typo. **How do I read the tags?** explains one line of XML,
 and **What do the fields mean?** defines the five fields on each card.
 Select the same heading again to close the explanation.
 
-**See the difference:** Find `<authStatus>PENDED</authStatus>` on line 14 and
-compare it with **Record 02**. If someone typed `PENDNG`, the app could still
+**See the difference:** Select `PENDED` in **Record 02** to highlight
+`<authStatus>PENDED</authStatus>` on line 14. You can also focus any underlined
+value and press **Enter**. If someone typed `PENDNG`, the app could still
 read the tags and display the record, but the status would be invalid. The app
 can build successfully with that typo. That's why you add a separate XML check
 on Day 2.
@@ -530,7 +538,7 @@ npm run lint
 npm run build
 ```
 
-Expect **23 web tests** to pass on the starter. The build checks and bundles the
+Expect **27 web tests** to pass on the starter. The build checks and bundles the
 code; it doesn't start the site. In that same `web` terminal, run **one** command
 from the table. `LAB_API_PORT` tells the website which API to contact.
 
@@ -588,7 +596,7 @@ the [agents and pipeline handout](labs/level3-agents-and-pipeline.md).
 4. Restart both servers and select **Level 3 (Day 2)** on Home. Confirm the
    kit shows **4 of 7**. Try Withdraw on PA-001 and check the status history.
    If you run tests, the checkpoint has **20 Java** or **23 Python** tests,
-   plus **23 web** tests. Your own solution may have a different count.
+   plus **27 web** tests. Your own solution may have a different count.
 
 </details>
 
