@@ -29,6 +29,22 @@ export function lanesFor(requests: Pick<PriorAuthRequest, "status">[]) {
   return lanes;
 }
 
+export function caseNumber(id: number) {
+  return `PA-${String(id).padStart(3, "0")}`;
+}
+
+export function matchesCase(
+  request: Pick<PriorAuthRequest, "id" | "serviceCode" | "serviceDescription">,
+  query: string,
+) {
+  const search = query.trim().toLowerCase();
+  if (!search) return true;
+  if (/^(pa-?)?\d+$/.test(search)) return request.id === Number(search.replace(/^pa-?/, ""));
+  return [request.serviceCode, request.serviceDescription].some((value) =>
+    value.toLowerCase().includes(search),
+  );
+}
+
 export function turnaround(request: PriorAuthRequest, now: number) {
   const end = request.status === "WITHDRAWN" ? request.history.at(-1)?.occurredAt : request.decidedAt;
   const used = Math.max(0, ((end ? Date.parse(end) : now) - Date.parse(request.submittedAt)) / 3_600_000);

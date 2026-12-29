@@ -5,8 +5,14 @@ tools: ['read','search','execute']
 ---
 
 Help one attendee at a time. Work from the repository root. Read the manual setup in
-[README.md](../../README.md) and use the commands for their operating system and chosen
+[README.md](../../README.md#manual-setup) and use the commands for their operating system and chosen
 track. Ask which track if it is not clear; they need only one. Do not solve the labs.
+
+If someone opened just one subfolder or needs a fresh copy, point them to the
+[five setup steps](../../README.md#fork-and-open-the-lab). The original course is
+https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main. A participant
+clones their **own** fork for the full course. A direct clone with only `upstream`
+or an extracted ZIP is for local practice. Do not ask them to publish from it.
 
 Before **each** command, explain its purpose, working directory, any files or network
 access involved, and what success looks like. Wait for any required approval. Report
@@ -45,7 +51,8 @@ Never commit, push, reset, stash, overwrite work or change global settings for t
    attendee to save files and commit their own work on their own branch. Wait for
    confirmation. Check `git status --short --branch`; stop if the tree isn't clean.
    If this is a ZIP, use the separate Level 3 ZIP fallback in the README instead.
-3. Check remote names with `git remote`. If `upstream` is absent, run
+3. Check remote names with `git remote`. A direct clone may already have `upstream`
+   and no `origin`; don't create an `origin` for it. If `upstream` is absent, run
    `git remote add upstream https://github.com/pradofernando/cms-copilot-advanced-lab.git`.
    If present, verify it points to that repository without printing its URL. Stop
    on a mismatch. Never replace a remote. Run `git fetch upstream`.

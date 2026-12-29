@@ -61,6 +61,7 @@ function App() {
             <a key={name} aria-current={name === page ? "page" : undefined} href={`#${name}`}>
               <Icon name={name} />
               {text}
+              <Icon name="chevron" size={15} />
             </a>
           ))}
         </nav>
@@ -83,7 +84,7 @@ function App() {
         </header>
         <main ref={main} tabIndex={-1} id="content" className={`page ${page}`}>
           {page === "home" && <Home />}
-          {page === "board" && <Board />}
+          {page === "board" && <Board key={section} initialSearch={section ?? ""} />}
           {page === "feed" && <Feed />}
           {page === "kit" && <Kit section={section} />}
         </main>

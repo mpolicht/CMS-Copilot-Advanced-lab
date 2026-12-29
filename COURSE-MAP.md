@@ -3,6 +3,13 @@
 Two virtual mornings, **9:00 AM-12:00 PM Eastern Time (ET)** each.
 [Day 1 handout](labs/level2-starter-kit.md) · [Day 2 handout](labs/level3-agents-and-pipeline.md)
 
+**Before Day 1:** Open the [original advanced lab](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main),
+then [fork, clone and open the root](README.md#fork-and-open-the-lab). Choose
+one track. **Before Day 2:** [Save your Day 1 work](README.md#save-your-work).
+If the kit is incomplete, [use the checkpoint](README.md#fell-behind).
+
+![Day 1: 0 to 4 kit items, then test Withdraw. Day 2: add two agents and the pipeline for 7 of 7.](docs/images/guide-checkpoints.png)
+
 | Time (ET) | Level 2 - Intermediate, Day 1 | Level 3 - Advanced, Day 2 |
 | --- | --- | --- |
 | 9:00 | Welcome and setup | Recap and catch-up |
@@ -32,3 +39,7 @@ Two virtual mornings, **9:00 AM-12:00 PM Eastern Time (ET)** each.
 | 11:40 | Questions and answers | |
 | 11:45 | | Next steps |
 | 12:00 | Close | Close |
+
+**Following without a fork?** [Clone without a fork](README.md#clone-without-a-fork)
+or [download a ZIP](README.md#download-a-zip). Run the local exercises and watch
+the instructor demonstrate the pull request and required check.

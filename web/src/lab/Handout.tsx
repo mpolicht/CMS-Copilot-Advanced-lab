@@ -8,6 +8,25 @@ const handouts = import.meta.glob<string>("../../../labs/level*.md", {
   eager: true,
 });
 
+const illustrations = import.meta.glob<string>("../../../docs/images/guide-*.png", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+
+export function GuideImage({ name, alt }: { name: string; alt: string }) {
+  const src = illustrations[`../../../docs/images/${name}.png`];
+  if (!src) return <p role="alert">Illustration unavailable: {alt}</p>;
+  return (
+    <a className="handout-visual" href={src} target="_blank" rel="noreferrer">
+      <img src={src} alt={alt} loading="lazy" />
+      <span>
+        Open larger image in a new tab <Icon name="upRight" size={15} />
+      </span>
+    </a>
+  );
+}
+
 type Track = "Java" | "Python" | undefined;
 
 // Render just the markup used in the bundled lab sections. React escapes the text.
@@ -34,6 +53,8 @@ function paragraph(source: string) {
 }
 
 function Block({ text, track }: { text: string; track: Track }) {
+  const image = /^!\[([^\]]+)\]\(\.\.\/docs\/images\/(guide-[a-z-]+)\.png\)$/.exec(text);
+  if (image?.[1] && image[2]) return <GuideImage name={image[2]} alt={image[1]} />;
   if (text.startsWith("```")) {
     const code = text.split("\n").slice(1, -1).join("\n");
     return (

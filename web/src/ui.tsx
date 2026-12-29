@@ -23,6 +23,15 @@ const paths = {
   refresh: "M20 5v6h-6m6 0a8 8 0 1 0-1.8 6",
   bolt: "M14 2 5 14h6l-1 8 9-12h-6z",
   file: "M14 2H5v20h14V7zM14 2v5h5M9 12h6m-6 4h4",
+  people:
+    "M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2m-1-17a4 4 0 0 1 0 8m3 3a5 5 0 0 1 2 4v2",
+  branch:
+    "M8 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0M5 8v8M22 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-3 3c0 7-11 2-13 7",
+  route: "M8 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m0 0h10a3.5 3.5 0 0 1 0 7H6a3.5 3.5 0 0 0 0 7h15m-4-4 4 4-4 4",
+  upRight: "M5 19 19 5M6 5h13v13",
+  search: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6",
+  chevron: "m9 5 7 7-7 7",
+  code: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
 };
 
 export function Icon({ name, size = 20 }: { name: keyof typeof paths; size?: number }) {
@@ -89,7 +98,7 @@ export function CopyLine({
           <span ref={target}>{prompt}</span>
         </p>
       )}
-      <button className="outline" onClick={copy} aria-label={`Copy ${intro ? prompt : label}`}>
+      <button className="outline" onClick={copy} aria-label={feedback || `Copy ${intro ? prompt : label}`}>
         {!feedback && <Icon name="copy" size={16} />}
         {feedback || "Copy"}
       </button>

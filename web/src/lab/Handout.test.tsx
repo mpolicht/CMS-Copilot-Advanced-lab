@@ -1,6 +1,20 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+import { Kit } from "../Kit";
 import { Handout } from "./Handout";
+import { lessons, sessionGoals } from "./lessons";
+
+it("opens a real handout prompt from every guided exercise and both course days", () => {
+  const links = [
+    ...lessons.map((lesson) => lesson.action.href),
+    ...Object.values(sessionGoals).map((goal) => goal.firstStep),
+  ];
+  for (const link of links.filter((href) => href.startsWith("#kit/"))) {
+    const page = renderToStaticMarkup(<Kit section={link.slice("#kit/".length)} />);
+    expect(page, link).toContain('aria-label="Copy prompt"');
+    expect(page, link).not.toContain("Section unavailable");
+  }
+});
 
 it.each(["Java", "Python"] as const)("offers one clean %s prompt for the shared rules step", (track) => {
   const html = renderToStaticMarkup(
@@ -23,6 +37,8 @@ it("keeps the YAML block separate from the prompt and formats bold text and code
   expect(html).toContain("<code>chat.agentHost.handoffs.enabled</code>");
   expect(html).toContain('aria-label="Copy prompt"');
   expect(html).toContain('aria-label="Copy handoffs"');
+  expect(html).toContain('class="handout-visual"');
+  expect(html).toMatch(/<img [^>]*alt="[^"]+"/);
   expect(html).toContain(
     "<pre><code>handoffs:\n  - label: Write tests for these findings\n    agent: Test Writer\n    prompt: Write tests for each finding above.</code></pre>",
   );
@@ -34,6 +50,8 @@ it("formats the pipeline schedule as six steps without copying instructions outs
     <Handout step={{ level: 3, time: "10:40", title: "Pipeline" }} track="Python" />,
   );
   expect(html.match(/<li>/g)).toHaveLength(6);
+  expect(html.match(/class="handout-visual"/g)).toHaveLength(2);
+  expect(html).not.toMatch(/!\[|Illustration unavailable/);
   expect(html).toContain("<strong>to your fork&#x27;s <code>main</code></strong>");
   expect(html).toMatch(
     /<span>Extend [^<\n]+Run the XML check first so a bad feed fails fast\.[^<\n]+Do not commit or push\.<\/span>/,

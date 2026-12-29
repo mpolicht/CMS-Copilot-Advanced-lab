@@ -7,10 +7,64 @@
   flex-wrap: wrap;
   gap: 6px 18px;
   color: var(--muted);
-  margin-bottom: 26px;
 }
 .board-caption strong {
   color: var(--accent);
+}
+.board-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+.case-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 290px);
+  padding: 0 10px 0 14px;
+  background: var(--panel);
+  color: var(--subtle);
+  border: 1px solid var(--control);
+  border-radius: 11px;
+}
+.case-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.case-search input {
+  color: var(--ink);
+  font: inherit;
+  border: 0;
+  outline: none;
+  padding: 0;
+  min-height: 44px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+.case-search input::placeholder {
+  color: var(--subtle);
+  opacity: 1;
+}
+.case-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.case-search button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.case-search button:hover {
+  color: var(--ink);
+  background: var(--raised);
+}
+.board .notice {
+  margin-bottom: 20px;
 }
 .lanes {
   display: grid;
@@ -31,16 +85,24 @@
   margin-bottom: 16px;
 }
 .lane h2 {
-  border-top: 2px solid var(--control);
-  padding: 13px 1px 0;
+  padding: 9px 11px;
   flex-wrap: wrap;
+  background: var(--raised);
+  border-radius: 11px;
+  gap: 5px;
+  font-size: 1.04rem;
+}
+.lane h2 span {
+  background: var(--panel);
+  color: var(--ink);
 }
 .lane h2 span,
 .parsed h2 span {
   margin-left: auto;
 }
 .lane:focus-within h2 {
-  border-color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--accent);
 }
 .card {
   display: block;
@@ -54,15 +116,21 @@
   scroll-margin: 7px;
   overflow-wrap: anywhere;
   position: relative;
+  box-shadow: var(--shadow);
   transition:
     transform 0.18s,
     border-color 0.18s,
+    box-shadow 0.18s,
     background 0.18s;
 }
 .card:hover {
-  border-color: var(--control);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  transform: translateY(-3px);
   background: var(--raised);
+  box-shadow: 0 8px 20px #07142315;
+}
+.card:active {
+  transform: translateY(0);
 }
 .case-meta,
 .case-meta span,
@@ -141,6 +209,12 @@
 .dial circle + circle {
   stroke: var(--accent);
   stroke-linecap: round;
+  animation: draw-clock 0.5s ease-out;
+}
+@keyframes draw-clock {
+  from {
+    stroke-dasharray: 0 100;
+  }
 }
 
 body:has(.drawer[open]) {
@@ -351,6 +425,7 @@ dd {
   color: var(--accent);
   font-weight: 700;
   box-shadow: inset 4px 0 var(--accent);
+  outline-offset: -3px;
 }
 .source .fault span {
   color: var(--accent);
@@ -385,15 +460,16 @@ dd {
 .kit-progress {
   display: flex;
   align-items: center;
-  padding: 21px var(--pad);
-  gap: 25px;
+  flex-wrap: wrap;
+  padding: 14px var(--pad);
+  gap: 10px 24px;
 }
 .kit-progress strong {
   flex: none;
   font: 600 1.13rem var(--display);
 }
 progress {
-  flex: 1;
+  flex: 1 1 120px;
   min-width: 0;
   height: 0.72rem;
   border: 0;
@@ -409,6 +485,13 @@ progress::-webkit-progress-value {
 }
 progress::-moz-progress-bar {
   background: var(--good);
+}
+.kit-ready {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--good);
+  font-weight: 600;
 }
 .kit-section h2 {
   margin: 32px 0 15px;
@@ -476,7 +559,23 @@ progress::-moz-progress-bar {
   font-weight: 550;
   font-size: 0.96rem;
   text-decoration: none;
-  min-height: 36px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+  transition: background 0.18s;
+}
+.kit-section a:hover {
+  background: var(--accent-bg);
+}
+.kit-section a svg,
+.lesson .text-button svg {
+  transition: transform 0.18s;
+}
+.kit-section a:hover svg {
+  transform: translateX(3px);
+}
+.lesson .text-button:hover svg {
+  transform: translate(2px, -2px);
 }
 .handout > p {
   margin: 20px 0 10px;
@@ -512,6 +611,25 @@ progress::-moz-progress-bar {
   min-width: 0;
   white-space: pre-wrap;
 }
+.handout-visual {
+  display: block;
+  width: min(100%, 920px);
+  margin-inline: auto;
+  border-radius: 12px;
+}
+.handout-visual img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+.handout-visual span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  padding: 8px;
+}
 .handout-prompt .copy-line p span {
   color: var(--ink);
 }
@@ -530,6 +648,9 @@ progress::-moz-progress-bar {
 @media (max-width: 680px) {
   .board {
     padding-inline: var(--edge);
+  }
+  .case-search {
+    width: 100%;
   }
   .lanes {
     grid-auto-flow: row;
@@ -569,6 +690,8 @@ progress::-moz-progress-bar {
   }
   .kit-section a {
     grid-column: 2;
+    justify-self: start;
+    margin-left: -12px;
   }
   .kit-section code {
     font-size: 0.84rem;

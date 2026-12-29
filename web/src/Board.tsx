@@ -1,6 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useRead, withdraw } from "./api";
-import { lanesFor, statusNames, turnaround, type PriorAuthRequest, type StatusEvent } from "./cases";
+import {
+  caseNumber,
+  lanesFor,
+  matchesCase,
+  statusNames,
+  turnaround,
+  type PriorAuthRequest,
+  type StatusEvent,
+} from "./cases";
 import { Icon, LoadStatus, PageTitle } from "./ui";
 
 const targetLabel = "Illustrative turnaround target for training";
@@ -103,7 +111,7 @@ function Drawer({
     >
       <article>
         <header>
-          <div className="eyebrow">Case drawer / PA-{String(id).padStart(3, "0")}</div>
+          <div className="eyebrow">Case drawer / {caseNumber(id)}</div>
           <button className="outline" onClick={close} aria-label="Close case drawer">
             <Icon name="close" />
           </button>
@@ -177,13 +185,18 @@ function navigate(event: KeyboardEvent<HTMLButtonElement>) {
   const lane = button.closest(".lane");
   if (!lane) return;
   const index = Array.from(lane.querySelectorAll("button")).indexOf(button);
-  const adjacent = event.key === "ArrowLeft" ? lane.previousElementSibling : lane.nextElementSibling;
   let next: Element | null | undefined;
   if (event.key === "ArrowUp") next = button.previousElementSibling;
   else if (event.key === "ArrowDown") next = button.nextElementSibling;
   else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-    const cards = adjacent?.querySelectorAll("button");
-    if (cards) next = cards[Math.min(index, cards.length - 1)];
+    const direction = event.key === "ArrowLeft" ? "previousElementSibling" : "nextElementSibling";
+    for (let adjacent = lane[direction]; adjacent; adjacent = adjacent[direction]) {
+      const cards = adjacent.querySelectorAll("button");
+      if (cards.length) {
+        next = cards[Math.min(index, cards.length - 1)];
+        break;
+      }
+    }
   } else return;
   if (next instanceof HTMLButtonElement) {
     event.preventDefault();
@@ -191,9 +204,11 @@ function navigate(event: KeyboardEvent<HTMLButtonElement>) {
   }
 }
 
-export function Board() {
+export function Board({ initialSearch = "" }: { initialSearch?: string }) {
   const cases = useRead<PriorAuthRequest[]>("/api/prior-auths");
   const [id, setId] = useState<number | null>(null);
+  const [query, setQuery] = useState(initialSearch);
+  const search = useRef<HTMLInputElement>(null);
   const movedCase = useRef<number | null>(null);
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -201,6 +216,7 @@ export function Board() {
     return () => window.clearInterval(timer);
   }, []);
   const requests = cases.data;
+  const visible = requests?.filter((request) => matchesCase(request, query)) ?? [];
 
   // The original button unmounts when the case changes lanes. Either the close or the refresh can finish first.
   useLayoutEffect(() => {
@@ -222,12 +238,45 @@ export function Board() {
         <LoadStatus {...cases} />
       ) : (
         <>
-          <p className="board-caption">
-            <strong>{requests.length} requests</strong> <span>{targetLabel}</span>
-          </p>
+          <div className="board-tools">
+            <p className="board-caption">
+              <strong role="status">
+                {query.trim() ? `${visible.length} of ` : ""}
+                {requests.length} requests
+              </strong>
+              <span>{targetLabel}</span>
+            </p>
+            <div className="case-search">
+              <Icon name="search" size={18} />
+              <input
+                ref={search}
+                type="search"
+                aria-label="Find a case by number or service"
+                placeholder="Case number or service"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              {query && (
+                <button
+                  aria-label="Clear case search"
+                  onClick={() => {
+                    setQuery("");
+                    search.current?.focus();
+                  }}
+                >
+                  <Icon name="close" size={17} />
+                </button>
+              )}
+            </div>
+          </div>
+          {visible.length === 0 && (
+            <p className="notice">
+              No matching cases. Try a case number like PA-001 or a service like imaging.
+            </p>
+          )}
           <div className="lanes">
             {lanesFor(requests).map((status) => {
-              const lane = requests.filter((request) => request.status === status);
+              const lane = visible.filter((request) => request.status === status);
               return (
                 <section className="lane" key={status} aria-labelledby={status}>
                   <h2 id={status}>
@@ -242,7 +291,7 @@ export function Board() {
                       onClick={() => setId(request.id)}
                     >
                       <span className="case-meta">
-                        <code>PA-{String(request.id).padStart(3, "0")}</code>
+                        <code>{caseNumber(request.id)}</code>
                         {request.priority === "EXPEDITED" ? (
                           <span>
                             <Icon name="bolt" size={14} />
