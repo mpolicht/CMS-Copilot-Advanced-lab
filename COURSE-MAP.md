@@ -5,7 +5,7 @@ Two virtual mornings, **9:00 AM-12:00 PM Eastern Time (ET)** each.
 
 **Before Day 1:** Open the [original advanced lab](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/tree/main),
 then [fork, clone and open the root](README.md#fork-and-open-the-lab). Choose
-one track. **Before Day 2:** [Save your Day 1 work](README.md#save-your-work).
+one track. **Before Day 2:** [Save your Day 1 work](README.md#save-your-work). [Test your fork](README.md#test-your-fork-before-day-2).
 If the kit is incomplete, [use the checkpoint](README.md#fell-behind).
 
 ![Day 1: 0 to 4 kit items, then test Withdraw. Day 2: add two agents and the pipeline for 7 of 7.](docs/images/guide-checkpoints.png)

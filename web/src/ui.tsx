@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 const paths = {
   home: "M3 10 12 3l9 7v10H15v-6H9v6H3z",
@@ -121,22 +121,93 @@ export function LoadStatus({ error, refresh }: { error: string; refresh: () => v
   );
 }
 
+export function GuideItem({
+  icon,
+  title,
+  children,
+}: {
+  icon: keyof typeof paths;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="guide-item">
+      <Icon name={icon} size={19} />
+      <div>
+        <h3>{title}</h3>
+        <p>{children}</p>
+      </div>
+    </div>
+  );
+}
+
 export function PageTitle({
   title,
   action,
   refresh,
+  children,
 }: {
   title: string;
   action: string;
   refresh: () => void;
+  children: ReactNode;
 }) {
+  const guideId = useId();
+  const guide = useRef<HTMLDivElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
   return (
     <div className="page-title">
       <h1>{title}</h1>
-      <button className="outline" onClick={refresh}>
-        <Icon name="refresh" size={17} />
-        {action}
-      </button>
+      <div
+        className="page-actions"
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+            guide.current?.hidePopover();
+          }
+        }}
+      >
+        <button className="outline" onClick={refresh}>
+          <Icon name="refresh" size={17} />
+          {action}
+        </button>
+        <button className="text-button guide-toggle" popoverTarget={guideId} aria-haspopup="dialog">
+          <Icon name="bulb" size={18} />
+          Quick guide
+        </button>
+        <div
+          className="page-guide sheet"
+          ref={guide}
+          id={guideId}
+          popover="auto"
+          role="dialog"
+          tabIndex={-1}
+          aria-labelledby={`${guideId}-title`}
+          onToggle={(event) => {
+            if (event.newState === "open") close.current?.focus({ preventScroll: true });
+          }}
+          onKeyDown={(event) => {
+            // The embedded browser can deliver Escape without dismissing the popover.
+            if (event.key === "Escape") {
+              event.preventDefault();
+              event.currentTarget.hidePopover();
+            }
+          }}
+        >
+          <header>
+            <h2 id={`${guideId}-title`}>{title} guide</h2>
+            <button
+              ref={close}
+              className="text-button"
+              aria-label="Close guide"
+              popoverTarget={guideId}
+              popoverTargetAction="hide"
+            >
+              <Icon name="close" />
+            </button>
+          </header>
+          <div className="guide-tips">{children}</div>
+        </div>
+      </div>
     </div>
   );
 }

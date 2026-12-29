@@ -25,6 +25,7 @@ The app runs on your computer. You don't need a previous lab, a cloud deployment
 Start on **`main`**. **Level 2 is Day 1. Level 3 is Day 2.** You don't need
 to complete another course first. Save `level2-complete` for Day 2 if you need
 to catch up. Allow time for the first dependency downloads.
+[Test your fork before Day 2](#test-your-fork-before-day-2).
 
 ### Everyone needs
 
@@ -210,6 +211,10 @@ by extracting it to a **different folder**.
 
 ## Check your screen
 
+On **Case board**, **Feed inspector** and **Kit tracker**, select **Quick guide**
+for a short explanation of what you're seeing. Select **×**, press **Esc** or
+click outside the guide to put it away.
+
 ### 1. Confirm your track
 
 Home briefly says **Checking your setup**, then **You're set up · Java track** or
@@ -261,8 +266,50 @@ practice values, not policy. Times vary because the cases are seeded when the AP
 
 [![Starter results: Kit tracker shows 0 of 7 and the Handout link; Feed inspector shows PASS for all three records.](docs/images/starter-checks.png)](docs/images/starter-checks.png)
 
+#### Why do we use XML?
+
+Imagine a vendor sends three requests in a file. How can we tell whether our
+system can use them? We use **XML** (Extensible Markup Language) because its
+tags label each piece of data, and both the Java and Python tracks can check
+the file against the same rules.
+
+- **The data:** [vendor-export.xml](feeds/vendor-export.xml) is a sample export,
+  not a live copy of the Case board. Each `<authorization>` block is one request.
+  **Parsed records** shows what the app could read from those blocks.
+- **The rules:** [vendor-export.xsd](feeds/schema/vendor-export.xsd) is the XML
+  schema. It specifies which fields must appear, in what order and which values
+  are allowed. **Schema validation** checks the file against those rules.
+
+In **Feed inspector**, expand **What does the schema check?** to see why a
+build can miss a typo. **How do I read the tags?** explains one line of XML,
+and **What do the fields mean?** defines the five fields on each card.
+Select the same heading again to close the explanation.
+
+**See the difference:** Find `<authStatus>PENDED</authStatus>` on line 14 and
+compare it with **Record 02**. If someone typed `PENDNG`, the app could still
+read the tags and display the record, but the status would be invalid. The app
+can build successfully with that typo. That's why you add a separate XML check
+on Day 2.
+
 **Ready for class?** If those checks match, keep the terminals open. Switch
 from Lab Setup to the normal coding agent and follow the instructor's slides.
+
+## Test your fork before Day 2
+
+On Day 2, GitHub runs a check named `ci` in your fork. This quick test shows whether your account can run it.
+
+1. [Fork the lab](https://github.com/pradofernando/CMS-Copilot-Advanced-lab/fork). Already have a fork? Open it.
+2. Open your fork's **Actions** tab and turn on workflows. If you see **I understand my workflows, go ahead and enable them**, select it.
+3. Change one line in the README on a new branch, then open a pull request to **your own** `main`. `ci` should go green.
+   - On your fork, open `README.md`, select the pencil, change one line and select **Commit changes**.
+   - Choose the option to create a new branch and start a pull request, then select **Propose changes**.
+   - Check that the base repository is **your fork**, not `pradofernando`. Then select **Create pull request**.
+
+[![1. Fork the lab. Choose your account as Owner. 2. Turn on workflows. Use your fork's Actions tab. 3. Open a pull request. Send it to your own main. ci turns green. Close it without merging.](docs/images/fork-test.png)](docs/images/fork-test.png)
+
+When `ci` finishes, close the pull request without merging it.
+
+**If CMS blocks builds**, you can still use the local checks in the [Day 2 handout](labs/level3-agents-and-pipeline.md) to see the feed fail and then pass.
 
 ## Follow the two days
 

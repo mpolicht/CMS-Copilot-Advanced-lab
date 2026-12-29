@@ -9,7 +9,7 @@ import {
   type PriorAuthRequest,
   type StatusEvent,
 } from "./cases";
-import { Icon, LoadStatus, PageTitle } from "./ui";
+import { GuideItem, Icon, LoadStatus, PageTitle } from "./ui";
 
 const targetLabel = "Illustrative turnaround target for training";
 const date = new Intl.DateTimeFormat("en-US", {
@@ -233,7 +233,23 @@ export function Board({ initialSearch = "" }: { initialSearch?: string }) {
 
   return (
     <>
-      <PageTitle title="Case board" action="Refresh" refresh={cases.refresh} />
+      <PageTitle title="Case board" action="Refresh" refresh={cases.refresh}>
+        <GuideItem icon="board" title="One card, one request">
+          A clinic needs approval for a service. The lane shows the status. <strong>Pended</strong> means on
+          hold.
+        </GuideItem>
+        <GuideItem icon="clock" title="Time used, not progress">
+          The ring tracks time against a practice target: 72 hours for expedited cases or 7 days for standard
+          ones. Over 100% means past the target.
+        </GuideItem>
+        <GuideItem icon="file" title="Case drawer">
+          Open a card to see its history. Even cases in the <strong>Withdrawn</strong> lane keep that history.
+        </GuideItem>
+        <p>
+          <strong>Try this:</strong> Search for <code>PA-001</code>, open the card and find its first status.
+          Press <strong>Esc</strong> to go back.
+        </p>
+      </PageTitle>
       {!requests ? (
         <LoadStatus {...cases} />
       ) : (
