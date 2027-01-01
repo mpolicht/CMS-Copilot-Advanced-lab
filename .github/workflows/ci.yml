@@ -16,6 +16,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Validate vendor feed
+        run: |
+          if ! command -v xmllint >/dev/null 2>&1; then
+            if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then
+              sudo apt-get update
+              sudo apt-get install -y libxml2-utils
+            else
+              echo "xmllint is required; ask your runner administrator to install it." >&2
+              exit 1
+            fi
+          fi
+          xmllint --noout --schema feeds/schema/vendor-export.xsd feeds/vendor-export.xml
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -26,6 +38,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22.24.0'
+      - name: Test and lint Java API
+        working-directory: api
+        run: ./mvnw -B test checkstyle:check
       - name: Package Java API
         working-directory: api
         run: ./mvnw -B -DskipTests package
@@ -34,8 +49,11 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m compileall -q .
+          python -m pytest -q
       - name: Bundle Case desk
         working-directory: web
         run: |
           npm ci
+          npm test
+          npm run lint
           npm run build
