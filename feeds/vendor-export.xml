@@ -11,7 +11,7 @@
     <memberId>SYN-M-000103</memberId>
     <requestingNpi>9000000103</requestingNpi>
     <serviceCode>LAB-03</serviceCode>
-    <authStatus>PENDING</authStatus>
+    <authStatus>PENDED</authStatus>
   </authorization>
   <authorization>
     <requestId>4</requestId>
